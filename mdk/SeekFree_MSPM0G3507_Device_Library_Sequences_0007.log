@@ -1,0 +1,3031 @@
+/*
+ *  CMSIS Pack Debug Access Sequence Log
+ *  File        : D:\MSPM0G3507\MSPM0G3507_Library-master\Example\Coreboard_Demo\car_track\mdk\SeekFree_MSPM0G3507_Device_Library_Sequences_0007.log
+ *  Created     : 21:32:10 (21/07/2026)
+ *  Device      : MSPM0G3507
+ *  PDSC File   : D:/Keil/TexasInstruments/MSPM0G1X0X_G3X0X_DFP/1.3.1/TexasInstruments.MSPM0G1X0X_G3X0X_DFP.pdsc
+ *
+ */
+
+[21:32:10.535]  **********  Sequence "DebugPortSetup"  (Context="Connect", Pname="", info="")
+[21:32:10.535]  
+[21:32:10.535]  <debugvars>
+[21:32:10.535]    // Pre-defined
+[21:32:10.535]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:32:10.539]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:32:10.539]    __dp=0x00000000
+[21:32:10.539]    __ap=0x00000000
+[21:32:10.539]    __traceout=0x00000000      (Trace Disabled)
+[21:32:10.539]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:32:10.539]    __FlashAddr=0x00000000
+[21:32:10.539]    __FlashLen=0x00000000
+[21:32:10.539]    __FlashArg=0x00000000
+[21:32:10.539]    __FlashOp=0x00000000
+[21:32:10.539]    __Result=0x00000000
+[21:32:10.539]  </debugvars>
+[21:32:10.539]  
+[21:32:10.539]  <sequence name="DebugPortSetup" Pname="" disable="false" info="">
+[21:32:10.539]    <block atomic="false" info="">
+[21:32:10.539]      __var isSWJ      = ((__protocol & 0x00010000) != 0);
+[21:32:10.539]        // -> [isSWJ <= 0x00000001]
+[21:32:10.539]      __var hasDormant = __protocol & 0x00020000;
+[21:32:10.539]        // -> [hasDormant <= 0x00000000]
+[21:32:10.539]      __var protType   = __protocol & 0x0000FFFF;
+[21:32:10.539]        // -> [protType <= 0x00000002]
+[21:32:10.539]    </block>
+[21:32:10.539]    <control if="protType == 1" while="" timeout="0" info="">
+[21:32:10.539]      // if-block "protType == 1"
+[21:32:10.539]        // =>  FALSE
+[21:32:10.539]      // skip if-block "protType == 1"
+[21:32:10.539]    </control>
+[21:32:10.539]    <control if="protType == 2" while="" timeout="0" info="">
+[21:32:10.539]      // if-block "protType == 2"
+[21:32:10.539]        // =>  TRUE
+[21:32:10.539]      <control if="isSWJ" while="" timeout="0" info="">
+[21:32:10.539]        // if-block "isSWJ"
+[21:32:10.539]          // =>  TRUE
+[21:32:10.539]        <control if="hasDormant" while="" timeout="0" info="">
+[21:32:10.539]          // if-block "hasDormant"
+[21:32:10.539]            // =>  FALSE
+[21:32:10.539]          // skip if-block "hasDormant"
+[21:32:10.539]        </control>
+[21:32:10.543]        <control if="!hasDormant" while="" timeout="0" info="">
+[21:32:10.543]          // if-block "!hasDormant"
+[21:32:10.543]            // =>  TRUE
+[21:32:10.543]          <block atomic="false" info="">
+[21:32:10.543]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //lets put the JTAG line in a reset state
+[21:32:10.545]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:32:10.546]            DAP_SWJ_Sequence(16,0xE73C); //SWD to JTAG, this is to ensure the state machine is initialized
+[21:32:10.547]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E73C)]
+[21:32:10.547]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //Put it back in reset
+[21:32:10.549]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:32:10.550]            DAP_SWJ_Sequence(16, 0xE79E); //JTAG to SWD switch
+[21:32:10.550]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E79E)]
+[21:32:10.550]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF);  //Ensure the switch is successful 
+[21:32:10.550]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:32:10.550]            DAP_SWJ_Sequence(7,  0x00); //Give the line some time to initialize
+[21:32:10.554]              // -> [DAP_SWJ_Sequence(7, 0x0000000000000000)]
+[21:32:10.554]          </block>
+[21:32:10.554]          // end if-block "!hasDormant"
+[21:32:10.554]        </control>
+[21:32:10.554]        // end if-block "isSWJ"
+[21:32:10.554]      </control>
+[21:32:10.554]      <control if="!isSWJ" while="" timeout="0" info="">
+[21:32:10.554]        // if-block "!isSWJ"
+[21:32:10.554]          // =>  FALSE
+[21:32:10.554]        // skip if-block "!isSWJ"
+[21:32:10.554]      </control>
+[21:32:10.554]      <block atomic="false" info="">
+[21:32:10.554]        ReadDP(0x0);
+[21:32:10.558]          // -> [ReadDP(0x00000000) => 0x6BA02477]   (__dp=0x00000000)
+[21:32:10.558]      </block>
+[21:32:10.558]      // end if-block "protType == 2"
+[21:32:10.558]    </control>
+[21:32:10.558]  </sequence>
+[21:32:10.558]  
+[21:32:10.563]  **********  Sequence "DebugPortStart"  (Context="Connect", Pname="", info="")
+[21:32:10.563]  
+[21:32:10.563]  <debugvars>
+[21:32:10.563]    // Pre-defined
+[21:32:10.563]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:32:10.563]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:32:10.563]    __dp=0x00000000
+[21:32:10.563]    __ap=0x00000000
+[21:32:10.565]    __traceout=0x00000000      (Trace Disabled)
+[21:32:10.565]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:32:10.565]    __FlashAddr=0x00000000
+[21:32:10.565]    __FlashLen=0x00000000
+[21:32:10.565]    __FlashArg=0x00000000
+[21:32:10.566]    __FlashOp=0x00000000
+[21:32:10.566]    __Result=0x00000000
+[21:32:10.566]  </debugvars>
+[21:32:10.566]  
+[21:32:10.566]  <sequence name="DebugPortStart" Pname="" disable="false" info="">
+[21:32:10.566]    <block atomic="false" info="">
+[21:32:10.566]      __var SW_DP_ABORT       = 0x0;
+[21:32:10.566]        // -> [SW_DP_ABORT <= 0x00000000]
+[21:32:10.566]      __var DP_CTRL_STAT      = 0x4;
+[21:32:10.566]        // -> [DP_CTRL_STAT <= 0x00000004]
+[21:32:10.566]      __var DP_SELECT         = 0x8;
+[21:32:10.567]        // -> [DP_SELECT <= 0x00000008]
+[21:32:10.567]      __var powered_down      = 0;
+[21:32:10.567]        // -> [powered_down <= 0x00000000]
+[21:32:10.567]      WriteDP(DP_SELECT, 0x00000000);
+[21:32:10.568]        // -> [WriteDP(0x00000008, 0x00000000)]   (__dp=0x00000000)
+[21:32:10.569]      powered_down = ((ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000);
+[21:32:10.570]        // -> [ReadDP(0x00000004) => 0x00000040]   (__dp=0x00000000)
+[21:32:10.570]        // -> [powered_down <= 0x00000001]
+[21:32:10.570]    </block>
+[21:32:10.570]    <control if="powered_down" while="" timeout="0" info="">
+[21:32:10.570]      // if-block "powered_down"
+[21:32:10.570]        // =>  TRUE
+[21:32:10.570]      <block atomic="false" info="">
+[21:32:10.570]        Message(0, "Debug/System power-up request sent");
+[21:32:10.570]        WriteDP(DP_CTRL_STAT, 0x50000000);
+[21:32:10.574]          // -> [WriteDP(0x00000004, 0x50000000)]   (__dp=0x00000000)
+[21:32:10.574]      </block>
+[21:32:10.574]      <control if="" while="(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000" timeout="1000000" info="">
+[21:32:10.574]        // while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"  (timeout="1000000")
+[21:32:10.574]          // -> [ReadDP(0x00000004) => 0xF0000040]   (__dp=0x00000000)
+[21:32:10.574]        // while-condition  =>  FALSE
+[21:32:10.574]        // end while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"
+[21:32:10.574]      </control>
+[21:32:10.574]      <control if="(__protocol & 0xFFFF) == 1" while="" timeout="0" info="">
+[21:32:10.574]        // if-block "(__protocol & 0xFFFF) == 1"
+[21:32:10.574]          // =>  FALSE
+[21:32:10.574]        // skip if-block "(__protocol & 0xFFFF) == 1"
+[21:32:10.574]      </control>
+[21:32:10.574]      <control if="(__protocol & 0xFFFF) == 2" while="" timeout="0" info="">
+[21:32:10.574]        // if-block "(__protocol & 0xFFFF) == 2"
+[21:32:10.579]          // =>  TRUE
+[21:32:10.579]        <block atomic="false" info="">
+[21:32:10.579]          Message(0, "executing SWD power up");
+[21:32:10.579]          WriteDP(DP_CTRL_STAT, 0x50000F00);
+[21:32:10.582]            // -> [WriteDP(0x00000004, 0x50000F00)]   (__dp=0x00000000)
+[21:32:10.582]          WriteDP(SW_DP_ABORT, 0x0000001E);
+[21:32:10.584]            // -> [WriteDP(0x00000000, 0x0000001E)]   (__dp=0x00000000)
+[21:32:10.584]        </block>
+[21:32:10.584]        // end if-block "(__protocol & 0xFFFF) == 2"
+[21:32:10.584]      </control>
+[21:32:10.584]      // end if-block "powered_down"
+[21:32:10.584]    </control>
+[21:32:10.584]    <block atomic="false" info="">
+[21:32:10.584]      __var DEBUG_PORT_VAL    = 0;
+[21:32:10.584]        // -> [DEBUG_PORT_VAL <= 0x00000000]
+[21:32:10.584]      __var ACCESS_POINT_VAL  = 0;
+[21:32:10.584]        // -> [ACCESS_POINT_VAL <= 0x00000000]
+[21:32:10.586]      __ap = 1; 
+[21:32:10.586]        // -> [__ap <= 0x00000001]
+[21:32:10.586]      WriteAP(0x0C, 0x04); //lets use the mini pwr-ap as backup
+[21:32:10.590]        // -> [WriteAP(0x0000000C, 0x00000004)]   (__dp=0x00000000, __ap=0x00000001)
+[21:32:10.590]      __ap = 4;
+[21:32:10.590]        // -> [__ap <= 0x00000004]
+[21:32:10.590]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:32:10.595]        // -> [ReadAP(0x00000000) => 0x00080027]   (__dp=0x00000000, __ap=0x00000004)
+[21:32:10.595]        // -> [ACCESS_POINT_VAL <= 0x00080027]
+[21:32:10.595]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:32:10.596]    </block>
+[21:32:10.596]    <block atomic="false" info="">
+[21:32:10.598]      __var nReset = 0x80;
+[21:32:10.598]        // -> [nReset <= 0x00000080]
+[21:32:10.598]      __var canReadPins = 0;
+[21:32:10.599]        // -> [canReadPins <= 0x00000000]
+[21:32:10.599]      canReadPins = (DAP_SWJ_Pins(0x00, nReset, 0) != 0xFFFFFFFF);
+[21:32:10.600]        // -> [DAP_SWJ_Pins(0x00, 0x80, 0) => 0x03]   (Out: nRESET=0  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=0)
+[21:32:10.600]        // -> [canReadPins <= 0x00000001]
+[21:32:10.600]    </block>
+[21:32:10.600]    <control if="" while="1" timeout="200" info="">
+[21:32:10.600]      // while "1"  (timeout="200")
+[21:32:10.601]      // while-condition  =>  TRUE
+[21:32:10.601]      // while "1"  (timeout="200")
+[21:32:10.601]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.602]      // while-condition  =>  TRUE
+[21:32:10.602]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.606]      // while-condition  =>  TRUE
+[21:32:10.606]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.610]      // while "1"  (timeout="200")
+[21:32:10.610]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.614]      // while "1"  (timeout="200")
+[21:32:10.614]      // while-condition  =>  TRUE
+[21:32:10.618]      // while "1"  (timeout="200")
+[21:32:10.618]      // while  =>  TIMEOUT
+[21:32:10.618]      // end while "1"
+[21:32:10.618]    </control>
+[21:32:10.618]    <control if="canReadPins" while="" timeout="0" info="">
+[21:32:10.618]      // if-block "canReadPins"
+[21:32:10.618]        // =>  TRUE
+[21:32:10.618]      <control if="" while="(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0" timeout="1000000" info="">
+[21:32:10.618]        // while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"  (timeout="1000000")
+[21:32:10.618]          // -> [DAP_SWJ_Pins(0x80, 0x80, 0) => 0x83]   (Out: nRESET=1  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=1)
+[21:32:10.618]        // while-condition  =>  FALSE
+[21:32:10.618]        // end while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"
+[21:32:10.618]      </control>
+[21:32:10.618]      // end if-block "canReadPins"
+[21:32:10.618]    </control>
+[21:32:10.618]    <control if="!canReadPins" while="" timeout="0" info="">
+[21:32:10.618]      // if-block "!canReadPins"
+[21:32:10.618]        // =>  FALSE
+[21:32:10.618]      // skip if-block "!canReadPins"
+[21:32:10.618]    </control>
+[21:32:10.618]    <control if="(ACCESS_POINT_VAL & 0x00E00000) == 0" while="" timeout="0" info="">
+[21:32:10.618]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:32:10.618]        // =>  TRUE
+[21:32:10.618]      <block atomic="false" info="">
+[21:32:10.618]        WriteAP(0x00, 0x190008);
+[21:32:10.623]          // -> [WriteAP(0x00000000, 0x00190008)]   (__dp=0x00000000, __ap=0x00000004)
+[21:32:10.624]        WriteAP(0xF0, 0x01);
+[21:32:10.627]          // -> [WriteAP(0x000000F0, 0x00000001)]   (__dp=0x00000000, __ap=0x00000004)
+[21:32:10.627]      </block>
+[21:32:10.627]      // end if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:32:10.627]    </control>
+[21:32:10.627]    <control if="(ACCESS_POINT_VAL & 0x00E00000) != 0" while="" timeout="0" info="">
+[21:32:10.627]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:32:10.627]        // =>  FALSE
+[21:32:10.627]      // skip if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:32:10.627]    </control>
+[21:32:10.627]    <block atomic="false" info="">
+[21:32:10.627]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:32:10.630]        // -> [ReadAP(0x00000000) => 0x0079002F]   (__dp=0x00000000, __ap=0x00000004)
+[21:32:10.630]        // -> [ACCESS_POINT_VAL <= 0x0079002F]
+[21:32:10.630]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:32:10.634]      __ap = 0; //lets make sure we reset the access point selection
+[21:32:10.634]        // -> [__ap <= 0x00000000]
+[21:32:10.634]    </block>
+[21:32:10.634]  </sequence>
+[21:32:10.634]  
+[21:32:10.656]  **********  Sequence "DebugDeviceUnlock"  (Context="Connect", Pname="", info="")
+[21:32:10.656]  
+[21:32:10.656]  <debugvars>
+[21:32:10.656]    // Pre-defined
+[21:32:10.656]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:32:10.656]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:32:10.656]    __dp=0x00000000
+[21:32:10.656]    __ap=0x00000000
+[21:32:10.656]    __traceout=0x00000000      (Trace Disabled)
+[21:32:10.656]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:32:10.658]    __FlashAddr=0x00000000
+[21:32:10.658]    __FlashLen=0x00000000
+[21:32:10.658]    __FlashArg=0x00000000
+[21:32:10.658]    __FlashOp=0x00000000
+[21:32:10.658]    __Result=0x00000000
+[21:32:10.658]  </debugvars>
+[21:32:10.658]  
+[21:32:10.658]  <sequence name="DebugDeviceUnlock" Pname="" disable="false" info="">
+[21:32:10.658]    <block atomic="false" info="">
+[21:32:10.658]      __var deviceID = 0;
+[21:32:10.658]        // -> [deviceID <= 0x00000000]
+[21:32:10.658]      __var version = 0;
+[21:32:10.658]        // -> [version <= 0x00000000]
+[21:32:10.658]      __var partNum = 0;
+[21:32:10.658]        // -> [partNum <= 0x00000000]
+[21:32:10.658]      __var manuf = 0;
+[21:32:10.658]        // -> [manuf <= 0x00000000]
+[21:32:10.658]      __var isMSPM0G1X0X_G3X0X = 0;
+[21:32:10.658]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000000]
+[21:32:10.658]      __var isProduction = 0;
+[21:32:10.658]        // -> [isProduction <= 0x00000000]
+[21:32:10.658]      __var continueId = 0;
+[21:32:10.658]        // -> [continueId <= 0x00000000]
+[21:32:10.658]      deviceID =   Read32(0x41C40004);
+[21:32:10.662]        // -> [Read32(0x41C40004) => 0x2BB8802F]   (__dp=0x00000000, __ap=0x00000000)
+[21:32:10.662]        // -> [deviceID <= 0x2BB8802F]
+[21:32:10.667]      version = deviceID >> 28;
+[21:32:10.667]        // -> [version <= 0x00000002]
+[21:32:10.667]      partNum = (deviceID & 0x0FFFF000) >> 12;
+[21:32:10.667]        // -> [partNum <= 0x0000BB88]
+[21:32:10.667]      manuf = (deviceID & 0x00000FFE) >> 1;
+[21:32:10.668]        // -> [manuf <= 0x00000017]
+[21:32:10.668]      isMSPM0G1X0X_G3X0X = (partNum == 0xBB88) && (manuf == 0x17);
+[21:32:10.668]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000001]
+[21:32:10.669]      isProduction = (version > 0);
+[21:32:10.669]        // -> [isProduction <= 0x00000001]
+[21:32:10.669]    </block>
+[21:32:10.669]    <control if="!isMSPM0G1X0X_G3X0X" while="" timeout="0" info="">
+[21:32:10.669]      // if-block "!isMSPM0G1X0X_G3X0X"
+[21:32:10.669]        // =>  FALSE
+[21:32:10.669]      // skip if-block "!isMSPM0G1X0X_G3X0X"
+[21:32:10.669]    </control>
+[21:32:10.669]    <control if="continueId == 4" while="" timeout="0" info="">
+[21:32:10.669]      // if-block "continueId == 4"
+[21:32:10.669]        // =>  FALSE
+[21:32:10.669]      // skip if-block "continueId == 4"
+[21:32:10.670]    </control>
+[21:32:10.670]    <control if="!isProduction" while="" timeout="0" info="">
+[21:32:10.670]      // if-block "!isProduction"
+[21:32:10.670]        // =>  FALSE
+[21:32:10.670]      // skip if-block "!isProduction"
+[21:32:10.670]    </control>
+[21:32:10.670]  </sequence>
+[21:32:10.670]  
+[21:32:56.885]  **********  Sequence "DebugPortSetup"  (Context="Connect", Pname="", info="")
+[21:32:56.885]  
+[21:32:56.890]  <debugvars>
+[21:32:56.890]    // Pre-defined
+[21:32:56.890]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:32:56.890]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:32:56.890]    __dp=0x00000000
+[21:32:56.890]    __ap=0x00000000
+[21:32:56.890]    __traceout=0x00000000      (Trace Disabled)
+[21:32:56.890]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:32:56.890]    __FlashAddr=0x00000000
+[21:32:56.890]    __FlashLen=0x00000000
+[21:32:56.890]    __FlashArg=0x00000000
+[21:32:56.890]    __FlashOp=0x00000000
+[21:32:56.890]    __Result=0x00000000
+[21:32:56.890]  </debugvars>
+[21:32:56.890]  
+[21:32:56.890]  <sequence name="DebugPortSetup" Pname="" disable="false" info="">
+[21:32:56.890]    <block atomic="false" info="">
+[21:32:56.890]      __var isSWJ      = ((__protocol & 0x00010000) != 0);
+[21:32:56.890]        // -> [isSWJ <= 0x00000001]
+[21:32:56.890]      __var hasDormant = __protocol & 0x00020000;
+[21:32:56.890]        // -> [hasDormant <= 0x00000000]
+[21:32:56.890]      __var protType   = __protocol & 0x0000FFFF;
+[21:32:56.890]        // -> [protType <= 0x00000002]
+[21:32:56.890]    </block>
+[21:32:56.890]    <control if="protType == 1" while="" timeout="0" info="">
+[21:32:56.890]      // if-block "protType == 1"
+[21:32:56.890]        // =>  FALSE
+[21:32:56.890]      // skip if-block "protType == 1"
+[21:32:56.890]    </control>
+[21:32:56.890]    <control if="protType == 2" while="" timeout="0" info="">
+[21:32:56.890]      // if-block "protType == 2"
+[21:32:56.890]        // =>  TRUE
+[21:32:56.894]      <control if="isSWJ" while="" timeout="0" info="">
+[21:32:56.894]        // if-block "isSWJ"
+[21:32:56.894]          // =>  TRUE
+[21:32:56.894]        <control if="hasDormant" while="" timeout="0" info="">
+[21:32:56.894]          // if-block "hasDormant"
+[21:32:56.894]            // =>  FALSE
+[21:32:56.894]          // skip if-block "hasDormant"
+[21:32:56.894]        </control>
+[21:32:56.894]        <control if="!hasDormant" while="" timeout="0" info="">
+[21:32:56.894]          // if-block "!hasDormant"
+[21:32:56.894]            // =>  TRUE
+[21:32:56.894]          <block atomic="false" info="">
+[21:32:56.894]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //lets put the JTAG line in a reset state
+[21:32:56.894]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:32:56.894]            DAP_SWJ_Sequence(16,0xE73C); //SWD to JTAG, this is to ensure the state machine is initialized
+[21:32:56.898]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E73C)]
+[21:32:56.898]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //Put it back in reset
+[21:32:56.898]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:32:56.898]            DAP_SWJ_Sequence(16, 0xE79E); //JTAG to SWD switch
+[21:32:56.902]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E79E)]
+[21:32:56.902]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF);  //Ensure the switch is successful 
+[21:32:56.904]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:32:56.904]            DAP_SWJ_Sequence(7,  0x00); //Give the line some time to initialize
+[21:32:56.906]              // -> [DAP_SWJ_Sequence(7, 0x0000000000000000)]
+[21:32:56.906]          </block>
+[21:32:56.906]          // end if-block "!hasDormant"
+[21:32:56.906]        </control>
+[21:32:56.906]        // end if-block "isSWJ"
+[21:32:56.906]      </control>
+[21:32:56.906]      <control if="!isSWJ" while="" timeout="0" info="">
+[21:32:56.906]        // if-block "!isSWJ"
+[21:32:56.906]          // =>  FALSE
+[21:32:56.906]        // skip if-block "!isSWJ"
+[21:32:56.906]      </control>
+[21:32:56.906]      <block atomic="false" info="">
+[21:32:56.906]        ReadDP(0x0);
+[21:32:56.906]          // -> [ReadDP(0x00000000) => 0x6BA02477]   (__dp=0x00000000)
+[21:32:56.910]      </block>
+[21:32:56.910]      // end if-block "protType == 2"
+[21:32:56.910]    </control>
+[21:32:56.910]  </sequence>
+[21:32:56.910]  
+[21:32:56.914]  **********  Sequence "DebugPortStart"  (Context="Connect", Pname="", info="")
+[21:32:56.914]  
+[21:32:56.914]  <debugvars>
+[21:32:56.914]    // Pre-defined
+[21:32:56.914]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:32:56.914]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:32:56.914]    __dp=0x00000000
+[21:32:56.914]    __ap=0x00000000
+[21:32:56.914]    __traceout=0x00000000      (Trace Disabled)
+[21:32:56.914]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:32:56.914]    __FlashAddr=0x00000000
+[21:32:56.914]    __FlashLen=0x00000000
+[21:32:56.914]    __FlashArg=0x00000000
+[21:32:56.914]    __FlashOp=0x00000000
+[21:32:56.914]    __Result=0x00000000
+[21:32:56.914]  </debugvars>
+[21:32:56.914]  
+[21:32:56.914]  <sequence name="DebugPortStart" Pname="" disable="false" info="">
+[21:32:56.917]    <block atomic="false" info="">
+[21:32:56.917]      __var SW_DP_ABORT       = 0x0;
+[21:32:56.917]        // -> [SW_DP_ABORT <= 0x00000000]
+[21:32:56.917]      __var DP_CTRL_STAT      = 0x4;
+[21:32:56.917]        // -> [DP_CTRL_STAT <= 0x00000004]
+[21:32:56.917]      __var DP_SELECT         = 0x8;
+[21:32:56.918]        // -> [DP_SELECT <= 0x00000008]
+[21:32:56.918]      __var powered_down      = 0;
+[21:32:56.918]        // -> [powered_down <= 0x00000000]
+[21:32:56.918]      WriteDP(DP_SELECT, 0x00000000);
+[21:32:56.918]        // -> [WriteDP(0x00000008, 0x00000000)]   (__dp=0x00000000)
+[21:32:56.918]      powered_down = ((ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000);
+[21:32:56.918]        // -> [ReadDP(0x00000004) => 0x00000040]   (__dp=0x00000000)
+[21:32:56.918]        // -> [powered_down <= 0x00000001]
+[21:32:56.918]    </block>
+[21:32:56.918]    <control if="powered_down" while="" timeout="0" info="">
+[21:32:56.918]      // if-block "powered_down"
+[21:32:56.922]        // =>  TRUE
+[21:32:56.922]      <block atomic="false" info="">
+[21:32:56.922]        Message(0, "Debug/System power-up request sent");
+[21:32:56.923]        WriteDP(DP_CTRL_STAT, 0x50000000);
+[21:32:56.926]          // -> [WriteDP(0x00000004, 0x50000000)]   (__dp=0x00000000)
+[21:32:56.926]      </block>
+[21:32:56.926]      <control if="" while="(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000" timeout="1000000" info="">
+[21:32:56.926]        // while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"  (timeout="1000000")
+[21:32:56.926]          // -> [ReadDP(0x00000004) => 0xF0000040]   (__dp=0x00000000)
+[21:32:56.926]        // while-condition  =>  FALSE
+[21:32:56.926]        // end while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"
+[21:32:56.926]      </control>
+[21:32:56.926]      <control if="(__protocol & 0xFFFF) == 1" while="" timeout="0" info="">
+[21:32:56.926]        // if-block "(__protocol & 0xFFFF) == 1"
+[21:32:56.926]          // =>  FALSE
+[21:32:56.926]        // skip if-block "(__protocol & 0xFFFF) == 1"
+[21:32:56.926]      </control>
+[21:32:56.926]      <control if="(__protocol & 0xFFFF) == 2" while="" timeout="0" info="">
+[21:32:56.926]        // if-block "(__protocol & 0xFFFF) == 2"
+[21:32:56.926]          // =>  TRUE
+[21:32:56.926]        <block atomic="false" info="">
+[21:32:56.926]          Message(0, "executing SWD power up");
+[21:32:56.930]          WriteDP(DP_CTRL_STAT, 0x50000F00);
+[21:32:56.933]            // -> [WriteDP(0x00000004, 0x50000F00)]   (__dp=0x00000000)
+[21:32:56.934]          WriteDP(SW_DP_ABORT, 0x0000001E);
+[21:32:56.935]            // -> [WriteDP(0x00000000, 0x0000001E)]   (__dp=0x00000000)
+[21:32:56.935]        </block>
+[21:32:56.936]        // end if-block "(__protocol & 0xFFFF) == 2"
+[21:32:56.936]      </control>
+[21:32:56.936]      // end if-block "powered_down"
+[21:32:56.936]    </control>
+[21:32:56.936]    <block atomic="false" info="">
+[21:32:56.936]      __var DEBUG_PORT_VAL    = 0;
+[21:32:56.936]        // -> [DEBUG_PORT_VAL <= 0x00000000]
+[21:32:56.936]      __var ACCESS_POINT_VAL  = 0;
+[21:32:56.936]        // -> [ACCESS_POINT_VAL <= 0x00000000]
+[21:32:56.936]      __ap = 1; 
+[21:32:56.936]        // -> [__ap <= 0x00000001]
+[21:32:56.936]      WriteAP(0x0C, 0x04); //lets use the mini pwr-ap as backup
+[21:32:56.940]        // -> [WriteAP(0x0000000C, 0x00000004)]   (__dp=0x00000000, __ap=0x00000001)
+[21:32:56.940]      __ap = 4;
+[21:32:56.940]        // -> [__ap <= 0x00000004]
+[21:32:56.940]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:32:56.943]        // -> [ReadAP(0x00000000) => 0x00080027]   (__dp=0x00000000, __ap=0x00000004)
+[21:32:56.943]        // -> [ACCESS_POINT_VAL <= 0x00080027]
+[21:32:56.943]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:32:56.943]    </block>
+[21:32:56.943]    <block atomic="false" info="">
+[21:32:56.943]      __var nReset = 0x80;
+[21:32:56.947]        // -> [nReset <= 0x00000080]
+[21:32:56.947]      __var canReadPins = 0;
+[21:32:56.948]        // -> [canReadPins <= 0x00000000]
+[21:32:56.948]      canReadPins = (DAP_SWJ_Pins(0x00, nReset, 0) != 0xFFFFFFFF);
+[21:32:56.949]        // -> [DAP_SWJ_Pins(0x00, 0x80, 0) => 0x03]   (Out: nRESET=0  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=0)
+[21:32:56.950]        // -> [canReadPins <= 0x00000001]
+[21:32:56.950]    </block>
+[21:32:56.950]    <control if="" while="1" timeout="200" info="">
+[21:32:56.950]      // while "1"  (timeout="200")
+[21:32:56.950]      // while-condition  =>  TRUE
+[21:32:56.950]      // while "1"  (timeout="200")
+[21:32:56.950]      // while-condition  =>  TRUE
+[21:32:56.950]      // while "1"  (timeout="200")
+[21:32:56.950]      // while-condition  =>  TRUE
+[21:32:56.950]      // while "1"  (timeout="200")
+[21:32:56.951]      // while-condition  =>  TRUE
+[21:32:56.951]      // while "1"  (timeout="200")
+[21:32:56.951]      // while-condition  =>  TRUE
+[21:32:56.951]      // while "1"  (timeout="200")
+[21:32:56.951]      // while-condition  =>  TRUE
+[21:32:56.951]      // while "1"  (timeout="200")
+[21:32:56.951]      // while-condition  =>  TRUE
+[21:32:56.951]      // while "1"  (timeout="200")
+[21:32:56.951]      // while-condition  =>  TRUE
+[21:32:56.951]      // while "1"  (timeout="200")
+[21:32:56.951]      // while-condition  =>  TRUE
+[21:32:56.952]      // while "1"  (timeout="200")
+[21:32:56.952]      // while-condition  =>  TRUE
+[21:32:56.952]      // while "1"  (timeout="200")
+[21:32:56.952]      // while-condition  =>  TRUE
+[21:32:56.952]      // while "1"  (timeout="200")
+[21:32:56.952]      // while-condition  =>  TRUE
+[21:32:56.952]      // while "1"  (timeout="200")
+[21:32:56.952]      // while-condition  =>  TRUE
+[21:32:56.952]      // while "1"  (timeout="200")
+[21:32:56.952]      // while-condition  =>  TRUE
+[21:32:56.952]      // while "1"  (timeout="200")
+[21:32:56.953]      // while-condition  =>  TRUE
+[21:32:56.953]      // while "1"  (timeout="200")
+[21:32:56.953]      // while-condition  =>  TRUE
+[21:32:56.953]      // while "1"  (timeout="200")
+[21:32:56.953]      // while-condition  =>  TRUE
+[21:32:56.953]      // while "1"  (timeout="200")
+[21:32:56.953]      // while-condition  =>  TRUE
+[21:32:56.953]      // while "1"  (timeout="200")
+[21:32:56.953]      // while-condition  =>  TRUE
+[21:32:56.953]      // while "1"  (timeout="200")
+[21:32:56.953]      // while-condition  =>  TRUE
+[21:32:56.953]      // while "1"  (timeout="200")
+[21:32:56.953]      // while-condition  =>  TRUE
+[21:32:56.953]      // while "1"  (timeout="200")
+[21:32:56.953]      // while-condition  =>  TRUE
+[21:32:56.953]      // while "1"  (timeout="200")
+[21:32:56.953]      // while-condition  =>  TRUE
+[21:32:56.954]      // while "1"  (timeout="200")
+[21:32:56.954]      // while-condition  =>  TRUE
+[21:32:56.954]      // while "1"  (timeout="200")
+[21:32:56.954]      // while-condition  =>  TRUE
+[21:32:56.954]      // while "1"  (timeout="200")
+[21:32:56.954]      // while-condition  =>  TRUE
+[21:32:56.954]      // while "1"  (timeout="200")
+[21:32:56.954]      // while-condition  =>  TRUE
+[21:32:56.954]      // while "1"  (timeout="200")
+[21:32:56.954]      // while-condition  =>  TRUE
+[21:32:56.954]      // while "1"  (timeout="200")
+[21:32:56.954]      // while-condition  =>  TRUE
+[21:32:56.954]      // while "1"  (timeout="200")
+[21:32:56.954]      // while-condition  =>  TRUE
+[21:32:56.954]      // while "1"  (timeout="200")
+[21:32:56.954]      // while-condition  =>  TRUE
+[21:32:56.954]      // while "1"  (timeout="200")
+[21:32:56.954]      // while-condition  =>  TRUE
+[21:32:56.954]      // while "1"  (timeout="200")
+[21:32:56.954]      // while-condition  =>  TRUE
+[21:32:56.954]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.955]      // while-condition  =>  TRUE
+[21:32:56.955]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.959]      // while "1"  (timeout="200")
+[21:32:56.959]      // while-condition  =>  TRUE
+[21:32:56.963]      // while "1"  (timeout="200")
+[21:32:56.963]      // while  =>  TIMEOUT
+[21:32:56.963]      // end while "1"
+[21:32:56.963]    </control>
+[21:32:56.963]    <control if="canReadPins" while="" timeout="0" info="">
+[21:32:56.963]      // if-block "canReadPins"
+[21:32:56.963]        // =>  TRUE
+[21:32:56.963]      <control if="" while="(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0" timeout="1000000" info="">
+[21:32:56.963]        // while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"  (timeout="1000000")
+[21:32:56.966]          // -> [DAP_SWJ_Pins(0x80, 0x80, 0) => 0x83]   (Out: nRESET=1  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=1)
+[21:32:56.967]        // while-condition  =>  FALSE
+[21:32:56.967]        // end while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"
+[21:32:56.967]      </control>
+[21:32:56.967]      // end if-block "canReadPins"
+[21:32:56.967]    </control>
+[21:32:56.967]    <control if="!canReadPins" while="" timeout="0" info="">
+[21:32:56.967]      // if-block "!canReadPins"
+[21:32:56.967]        // =>  FALSE
+[21:32:56.967]      // skip if-block "!canReadPins"
+[21:32:56.967]    </control>
+[21:32:56.967]    <control if="(ACCESS_POINT_VAL & 0x00E00000) == 0" while="" timeout="0" info="">
+[21:32:56.967]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:32:56.967]        // =>  TRUE
+[21:32:56.968]      <block atomic="false" info="">
+[21:32:56.968]        WriteAP(0x00, 0x190008);
+[21:32:56.969]          // -> [WriteAP(0x00000000, 0x00190008)]   (__dp=0x00000000, __ap=0x00000004)
+[21:32:56.969]        WriteAP(0xF0, 0x01);
+[21:32:56.971]          // -> [WriteAP(0x000000F0, 0x00000001)]   (__dp=0x00000000, __ap=0x00000004)
+[21:32:56.971]      </block>
+[21:32:56.971]      // end if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:32:56.971]    </control>
+[21:32:56.971]    <control if="(ACCESS_POINT_VAL & 0x00E00000) != 0" while="" timeout="0" info="">
+[21:32:56.971]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:32:56.971]        // =>  FALSE
+[21:32:56.971]      // skip if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:32:56.971]    </control>
+[21:32:56.971]    <block atomic="false" info="">
+[21:32:56.971]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:32:56.976]        // -> [ReadAP(0x00000000) => 0x0079002F]   (__dp=0x00000000, __ap=0x00000004)
+[21:32:56.980]        // -> [ACCESS_POINT_VAL <= 0x0079002F]
+[21:32:56.980]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:32:56.988]      __ap = 0; //lets make sure we reset the access point selection
+[21:32:56.988]        // -> [__ap <= 0x00000000]
+[21:32:56.988]    </block>
+[21:32:56.992]  </sequence>
+[21:32:56.992]  
+[21:32:57.012]  **********  Sequence "DebugDeviceUnlock"  (Context="Connect", Pname="", info="")
+[21:32:57.012]  
+[21:32:57.012]  <debugvars>
+[21:32:57.012]    // Pre-defined
+[21:32:57.012]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:32:57.012]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:32:57.012]    __dp=0x00000000
+[21:32:57.012]    __ap=0x00000000
+[21:32:57.012]    __traceout=0x00000000      (Trace Disabled)
+[21:32:57.012]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:32:57.012]    __FlashAddr=0x00000000
+[21:32:57.012]    __FlashLen=0x00000000
+[21:32:57.012]    __FlashArg=0x00000000
+[21:32:57.012]    __FlashOp=0x00000000
+[21:32:57.012]    __Result=0x00000000
+[21:32:57.012]  </debugvars>
+[21:32:57.012]  
+[21:32:57.012]  <sequence name="DebugDeviceUnlock" Pname="" disable="false" info="">
+[21:32:57.012]    <block atomic="false" info="">
+[21:32:57.012]      __var deviceID = 0;
+[21:32:57.012]        // -> [deviceID <= 0x00000000]
+[21:32:57.012]      __var version = 0;
+[21:32:57.012]        // -> [version <= 0x00000000]
+[21:32:57.012]      __var partNum = 0;
+[21:32:57.012]        // -> [partNum <= 0x00000000]
+[21:32:57.012]      __var manuf = 0;
+[21:32:57.012]        // -> [manuf <= 0x00000000]
+[21:32:57.012]      __var isMSPM0G1X0X_G3X0X = 0;
+[21:32:57.016]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000000]
+[21:32:57.016]      __var isProduction = 0;
+[21:32:57.016]        // -> [isProduction <= 0x00000000]
+[21:32:57.016]      __var continueId = 0;
+[21:32:57.016]        // -> [continueId <= 0x00000000]
+[21:32:57.016]      deviceID =   Read32(0x41C40004);
+[21:32:57.020]        // -> [Read32(0x41C40004) => 0x2BB8802F]   (__dp=0x00000000, __ap=0x00000000)
+[21:32:57.020]        // -> [deviceID <= 0x2BB8802F]
+[21:32:57.020]      version = deviceID >> 28;
+[21:32:57.020]        // -> [version <= 0x00000002]
+[21:32:57.020]      partNum = (deviceID & 0x0FFFF000) >> 12;
+[21:32:57.020]        // -> [partNum <= 0x0000BB88]
+[21:32:57.020]      manuf = (deviceID & 0x00000FFE) >> 1;
+[21:32:57.020]        // -> [manuf <= 0x00000017]
+[21:32:57.020]      isMSPM0G1X0X_G3X0X = (partNum == 0xBB88) && (manuf == 0x17);
+[21:32:57.020]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000001]
+[21:32:57.020]      isProduction = (version > 0);
+[21:32:57.020]        // -> [isProduction <= 0x00000001]
+[21:32:57.024]    </block>
+[21:32:57.024]    <control if="!isMSPM0G1X0X_G3X0X" while="" timeout="0" info="">
+[21:32:57.024]      // if-block "!isMSPM0G1X0X_G3X0X"
+[21:32:57.024]        // =>  FALSE
+[21:32:57.024]      // skip if-block "!isMSPM0G1X0X_G3X0X"
+[21:32:57.024]    </control>
+[21:32:57.024]    <control if="continueId == 4" while="" timeout="0" info="">
+[21:32:57.024]      // if-block "continueId == 4"
+[21:32:57.024]        // =>  FALSE
+[21:32:57.024]      // skip if-block "continueId == 4"
+[21:32:57.024]    </control>
+[21:32:57.024]    <control if="!isProduction" while="" timeout="0" info="">
+[21:32:57.024]      // if-block "!isProduction"
+[21:32:57.024]        // =>  FALSE
+[21:32:57.024]      // skip if-block "!isProduction"
+[21:32:57.024]    </control>
+[21:32:57.024]  </sequence>
+[21:32:57.024]  
+[21:34:28.219]  **********  Sequence "DebugPortSetup"  (Context="Connect", Pname="", info="")
+[21:34:28.219]  
+[21:34:28.225]  <debugvars>
+[21:34:28.225]    // Pre-defined
+[21:34:28.225]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:34:28.225]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:34:28.225]    __dp=0x00000000
+[21:34:28.225]    __ap=0x00000000
+[21:34:28.225]    __traceout=0x00000000      (Trace Disabled)
+[21:34:28.225]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:34:28.225]    __FlashAddr=0x00000000
+[21:34:28.225]    __FlashLen=0x00000000
+[21:34:28.225]    __FlashArg=0x00000000
+[21:34:28.225]    __FlashOp=0x00000000
+[21:34:28.225]    __Result=0x00000000
+[21:34:28.225]  </debugvars>
+[21:34:28.225]  
+[21:34:28.225]  <sequence name="DebugPortSetup" Pname="" disable="false" info="">
+[21:34:28.225]    <block atomic="false" info="">
+[21:34:28.225]      __var isSWJ      = ((__protocol & 0x00010000) != 0);
+[21:34:28.225]        // -> [isSWJ <= 0x00000001]
+[21:34:28.225]      __var hasDormant = __protocol & 0x00020000;
+[21:34:28.225]        // -> [hasDormant <= 0x00000000]
+[21:34:28.228]      __var protType   = __protocol & 0x0000FFFF;
+[21:34:28.228]        // -> [protType <= 0x00000002]
+[21:34:28.228]    </block>
+[21:34:28.228]    <control if="protType == 1" while="" timeout="0" info="">
+[21:34:28.228]      // if-block "protType == 1"
+[21:34:28.228]        // =>  FALSE
+[21:34:28.228]      // skip if-block "protType == 1"
+[21:34:28.228]    </control>
+[21:34:28.228]    <control if="protType == 2" while="" timeout="0" info="">
+[21:34:28.228]      // if-block "protType == 2"
+[21:34:28.228]        // =>  TRUE
+[21:34:28.229]      <control if="isSWJ" while="" timeout="0" info="">
+[21:34:28.229]        // if-block "isSWJ"
+[21:34:28.229]          // =>  TRUE
+[21:34:28.229]        <control if="hasDormant" while="" timeout="0" info="">
+[21:34:28.229]          // if-block "hasDormant"
+[21:34:28.229]            // =>  FALSE
+[21:34:28.229]          // skip if-block "hasDormant"
+[21:34:28.229]        </control>
+[21:34:28.229]        <control if="!hasDormant" while="" timeout="0" info="">
+[21:34:28.229]          // if-block "!hasDormant"
+[21:34:28.229]            // =>  TRUE
+[21:34:28.229]          <block atomic="false" info="">
+[21:34:28.229]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //lets put the JTAG line in a reset state
+[21:34:28.231]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:34:28.231]            DAP_SWJ_Sequence(16,0xE73C); //SWD to JTAG, this is to ensure the state machine is initialized
+[21:34:28.231]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E73C)]
+[21:34:28.231]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //Put it back in reset
+[21:34:28.235]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:34:28.235]            DAP_SWJ_Sequence(16, 0xE79E); //JTAG to SWD switch
+[21:34:28.235]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E79E)]
+[21:34:28.235]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF);  //Ensure the switch is successful 
+[21:34:28.239]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:34:28.239]            DAP_SWJ_Sequence(7,  0x00); //Give the line some time to initialize
+[21:34:28.239]              // -> [DAP_SWJ_Sequence(7, 0x0000000000000000)]
+[21:34:28.239]          </block>
+[21:34:28.239]          // end if-block "!hasDormant"
+[21:34:28.239]        </control>
+[21:34:28.242]        // end if-block "isSWJ"
+[21:34:28.242]      </control>
+[21:34:28.242]      <control if="!isSWJ" while="" timeout="0" info="">
+[21:34:28.242]        // if-block "!isSWJ"
+[21:34:28.242]          // =>  FALSE
+[21:34:28.242]        // skip if-block "!isSWJ"
+[21:34:28.242]      </control>
+[21:34:28.242]      <block atomic="false" info="">
+[21:34:28.242]        ReadDP(0x0);
+[21:34:28.243]          // -> [ReadDP(0x00000000) => 0x6BA02477]   (__dp=0x00000000)
+[21:34:28.243]      </block>
+[21:34:28.243]      // end if-block "protType == 2"
+[21:34:28.243]    </control>
+[21:34:28.243]  </sequence>
+[21:34:28.243]  
+[21:34:28.247]  **********  Sequence "DebugPortStart"  (Context="Connect", Pname="", info="")
+[21:34:28.247]  
+[21:34:28.247]  <debugvars>
+[21:34:28.247]    // Pre-defined
+[21:34:28.247]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:34:28.247]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:34:28.247]    __dp=0x00000000
+[21:34:28.247]    __ap=0x00000000
+[21:34:28.247]    __traceout=0x00000000      (Trace Disabled)
+[21:34:28.247]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:34:28.247]    __FlashAddr=0x00000000
+[21:34:28.247]    __FlashLen=0x00000000
+[21:34:28.247]    __FlashArg=0x00000000
+[21:34:28.247]    __FlashOp=0x00000000
+[21:34:28.247]    __Result=0x00000000
+[21:34:28.247]  </debugvars>
+[21:34:28.251]  
+[21:34:28.251]  <sequence name="DebugPortStart" Pname="" disable="false" info="">
+[21:34:28.251]    <block atomic="false" info="">
+[21:34:28.251]      __var SW_DP_ABORT       = 0x0;
+[21:34:28.251]        // -> [SW_DP_ABORT <= 0x00000000]
+[21:34:28.251]      __var DP_CTRL_STAT      = 0x4;
+[21:34:28.251]        // -> [DP_CTRL_STAT <= 0x00000004]
+[21:34:28.251]      __var DP_SELECT         = 0x8;
+[21:34:28.251]        // -> [DP_SELECT <= 0x00000008]
+[21:34:28.251]      __var powered_down      = 0;
+[21:34:28.251]        // -> [powered_down <= 0x00000000]
+[21:34:28.251]      WriteDP(DP_SELECT, 0x00000000);
+[21:34:28.253]        // -> [WriteDP(0x00000008, 0x00000000)]   (__dp=0x00000000)
+[21:34:28.253]      powered_down = ((ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000);
+[21:34:28.256]        // -> [ReadDP(0x00000004) => 0x00000040]   (__dp=0x00000000)
+[21:34:28.256]        // -> [powered_down <= 0x00000001]
+[21:34:28.256]    </block>
+[21:34:28.256]    <control if="powered_down" while="" timeout="0" info="">
+[21:34:28.256]      // if-block "powered_down"
+[21:34:28.256]        // =>  TRUE
+[21:34:28.256]      <block atomic="false" info="">
+[21:34:28.256]        Message(0, "Debug/System power-up request sent");
+[21:34:28.260]        WriteDP(DP_CTRL_STAT, 0x50000000);
+[21:34:28.260]          // -> [WriteDP(0x00000004, 0x50000000)]   (__dp=0x00000000)
+[21:34:28.264]      </block>
+[21:34:28.264]      <control if="" while="(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000" timeout="1000000" info="">
+[21:34:28.264]        // while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"  (timeout="1000000")
+[21:34:28.264]          // -> [ReadDP(0x00000004) => 0xF0000040]   (__dp=0x00000000)
+[21:34:28.264]        // while-condition  =>  FALSE
+[21:34:28.264]        // end while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"
+[21:34:28.264]      </control>
+[21:34:28.264]      <control if="(__protocol & 0xFFFF) == 1" while="" timeout="0" info="">
+[21:34:28.264]        // if-block "(__protocol & 0xFFFF) == 1"
+[21:34:28.264]          // =>  FALSE
+[21:34:28.264]        // skip if-block "(__protocol & 0xFFFF) == 1"
+[21:34:28.264]      </control>
+[21:34:28.264]      <control if="(__protocol & 0xFFFF) == 2" while="" timeout="0" info="">
+[21:34:28.264]        // if-block "(__protocol & 0xFFFF) == 2"
+[21:34:28.264]          // =>  TRUE
+[21:34:28.264]        <block atomic="false" info="">
+[21:34:28.264]          Message(0, "executing SWD power up");
+[21:34:28.268]          WriteDP(DP_CTRL_STAT, 0x50000F00);
+[21:34:28.272]            // -> [WriteDP(0x00000004, 0x50000F00)]   (__dp=0x00000000)
+[21:34:28.272]          WriteDP(SW_DP_ABORT, 0x0000001E);
+[21:34:28.274]            // -> [WriteDP(0x00000000, 0x0000001E)]   (__dp=0x00000000)
+[21:34:28.274]        </block>
+[21:34:28.274]        // end if-block "(__protocol & 0xFFFF) == 2"
+[21:34:28.274]      </control>
+[21:34:28.274]      // end if-block "powered_down"
+[21:34:28.274]    </control>
+[21:34:28.274]    <block atomic="false" info="">
+[21:34:28.274]      __var DEBUG_PORT_VAL    = 0;
+[21:34:28.274]        // -> [DEBUG_PORT_VAL <= 0x00000000]
+[21:34:28.274]      __var ACCESS_POINT_VAL  = 0;
+[21:34:28.274]        // -> [ACCESS_POINT_VAL <= 0x00000000]
+[21:34:28.276]      __ap = 1; 
+[21:34:28.276]        // -> [__ap <= 0x00000001]
+[21:34:28.276]      WriteAP(0x0C, 0x04); //lets use the mini pwr-ap as backup
+[21:34:28.280]        // -> [WriteAP(0x0000000C, 0x00000004)]   (__dp=0x00000000, __ap=0x00000001)
+[21:34:28.280]      __ap = 4;
+[21:34:28.280]        // -> [__ap <= 0x00000004]
+[21:34:28.280]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:34:28.284]        // -> [ReadAP(0x00000000) => 0x00080027]   (__dp=0x00000000, __ap=0x00000004)
+[21:34:28.284]        // -> [ACCESS_POINT_VAL <= 0x00080027]
+[21:34:28.284]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:34:28.285]    </block>
+[21:34:28.285]    <block atomic="false" info="">
+[21:34:28.285]      __var nReset = 0x80;
+[21:34:28.285]        // -> [nReset <= 0x00000080]
+[21:34:28.285]      __var canReadPins = 0;
+[21:34:28.288]        // -> [canReadPins <= 0x00000000]
+[21:34:28.288]      canReadPins = (DAP_SWJ_Pins(0x00, nReset, 0) != 0xFFFFFFFF);
+[21:34:28.288]        // -> [DAP_SWJ_Pins(0x00, 0x80, 0) => 0x03]   (Out: nRESET=0  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=0)
+[21:34:28.288]        // -> [canReadPins <= 0x00000001]
+[21:34:28.288]    </block>
+[21:34:28.288]    <control if="" while="1" timeout="200" info="">
+[21:34:28.288]      // while "1"  (timeout="200")
+[21:34:28.288]      // while-condition  =>  TRUE
+[21:34:28.288]      // while "1"  (timeout="200")
+[21:34:28.288]      // while-condition  =>  TRUE
+[21:34:28.288]      // while "1"  (timeout="200")
+[21:34:28.288]      // while-condition  =>  TRUE
+[21:34:28.288]      // while "1"  (timeout="200")
+[21:34:28.288]      // while-condition  =>  TRUE
+[21:34:28.288]      // while "1"  (timeout="200")
+[21:34:28.288]      // while-condition  =>  TRUE
+[21:34:28.288]      // while "1"  (timeout="200")
+[21:34:28.288]      // while-condition  =>  TRUE
+[21:34:28.288]      // while "1"  (timeout="200")
+[21:34:28.288]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.292]      // while-condition  =>  TRUE
+[21:34:28.292]      // while "1"  (timeout="200")
+[21:34:28.295]      // while-condition  =>  TRUE
+[21:34:28.295]      // while "1"  (timeout="200")
+[21:34:28.295]      // while-condition  =>  TRUE
+[21:34:28.295]      // while "1"  (timeout="200")
+[21:34:28.295]      // while-condition  =>  TRUE
+[21:34:28.295]      // while "1"  (timeout="200")
+[21:34:28.295]      // while-condition  =>  TRUE
+[21:34:28.295]      // while "1"  (timeout="200")
+[21:34:28.295]      // while-condition  =>  TRUE
+[21:34:28.295]      // while "1"  (timeout="200")
+[21:34:28.295]      // while-condition  =>  TRUE
+[21:34:28.295]      // while "1"  (timeout="200")
+[21:34:28.295]      // while-condition  =>  TRUE
+[21:34:28.295]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.296]      // while "1"  (timeout="200")
+[21:34:28.296]      // while-condition  =>  TRUE
+[21:34:28.300]      // while "1"  (timeout="200")
+[21:34:28.300]      // while-condition  =>  TRUE
+[21:34:28.300]      // while "1"  (timeout="200")
+[21:34:28.300]      // while-condition  =>  TRUE
+[21:34:28.301]      // while "1"  (timeout="200")
+[21:34:28.301]      // while-condition  =>  TRUE
+[21:34:28.301]      // while "1"  (timeout="200")
+[21:34:28.301]      // while-condition  =>  TRUE
+[21:34:28.301]      // while "1"  (timeout="200")
+[21:34:28.301]      // while-condition  =>  TRUE
+[21:34:28.301]      // while "1"  (timeout="200")
+[21:34:28.301]      // while-condition  =>  TRUE
+[21:34:28.301]      // while "1"  (timeout="200")
+[21:34:28.301]      // while-condition  =>  TRUE
+[21:34:28.301]      // while "1"  (timeout="200")
+[21:34:28.302]      // while-condition  =>  TRUE
+[21:34:28.302]      // while "1"  (timeout="200")
+[21:34:28.302]      // while-condition  =>  TRUE
+[21:34:28.302]      // while "1"  (timeout="200")
+[21:34:28.302]      // while-condition  =>  TRUE
+[21:34:28.302]      // while "1"  (timeout="200")
+[21:34:28.302]      // while-condition  =>  TRUE
+[21:34:28.302]      // while "1"  (timeout="200")
+[21:34:28.302]      // while-condition  =>  TRUE
+[21:34:28.302]      // while "1"  (timeout="200")
+[21:34:28.302]      // while-condition  =>  TRUE
+[21:34:28.302]      // while "1"  (timeout="200")
+[21:34:28.302]      // while-condition  =>  TRUE
+[21:34:28.303]      // while "1"  (timeout="200")
+[21:34:28.303]      // while-condition  =>  TRUE
+[21:34:28.303]      // while "1"  (timeout="200")
+[21:34:28.303]      // while-condition  =>  TRUE
+[21:34:28.303]      // while "1"  (timeout="200")
+[21:34:28.303]      // while-condition  =>  TRUE
+[21:34:28.303]      // while "1"  (timeout="200")
+[21:34:28.303]      // while-condition  =>  TRUE
+[21:34:28.303]      // while "1"  (timeout="200")
+[21:34:28.303]      // while-condition  =>  TRUE
+[21:34:28.303]      // while "1"  (timeout="200")
+[21:34:28.303]      // while-condition  =>  TRUE
+[21:34:28.303]      // while "1"  (timeout="200")
+[21:34:28.304]      // while-condition  =>  TRUE
+[21:34:28.304]      // while "1"  (timeout="200")
+[21:34:28.304]      // while  =>  TIMEOUT
+[21:34:28.304]      // end while "1"
+[21:34:28.304]    </control>
+[21:34:28.304]    <control if="canReadPins" while="" timeout="0" info="">
+[21:34:28.304]      // if-block "canReadPins"
+[21:34:28.304]        // =>  TRUE
+[21:34:28.304]      <control if="" while="(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0" timeout="1000000" info="">
+[21:34:28.304]        // while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"  (timeout="1000000")
+[21:34:28.306]          // -> [DAP_SWJ_Pins(0x80, 0x80, 0) => 0x83]   (Out: nRESET=1  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=1)
+[21:34:28.306]        // while-condition  =>  FALSE
+[21:34:28.306]        // end while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"
+[21:34:28.306]      </control>
+[21:34:28.306]      // end if-block "canReadPins"
+[21:34:28.306]    </control>
+[21:34:28.306]    <control if="!canReadPins" while="" timeout="0" info="">
+[21:34:28.306]      // if-block "!canReadPins"
+[21:34:28.306]        // =>  FALSE
+[21:34:28.306]      // skip if-block "!canReadPins"
+[21:34:28.306]    </control>
+[21:34:28.306]    <control if="(ACCESS_POINT_VAL & 0x00E00000) == 0" while="" timeout="0" info="">
+[21:34:28.306]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:34:28.306]        // =>  TRUE
+[21:34:28.306]      <block atomic="false" info="">
+[21:34:28.306]        WriteAP(0x00, 0x190008);
+[21:34:28.309]          // -> [WriteAP(0x00000000, 0x00190008)]   (__dp=0x00000000, __ap=0x00000004)
+[21:34:28.309]        WriteAP(0xF0, 0x01);
+[21:34:28.313]          // -> [WriteAP(0x000000F0, 0x00000001)]   (__dp=0x00000000, __ap=0x00000004)
+[21:34:28.313]      </block>
+[21:34:28.313]      // end if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:34:28.313]    </control>
+[21:34:28.313]    <control if="(ACCESS_POINT_VAL & 0x00E00000) != 0" while="" timeout="0" info="">
+[21:34:28.313]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:34:28.313]        // =>  FALSE
+[21:34:28.313]      // skip if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:34:28.313]    </control>
+[21:34:28.313]    <block atomic="false" info="">
+[21:34:28.313]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:34:28.318]        // -> [ReadAP(0x00000000) => 0x0079002F]   (__dp=0x00000000, __ap=0x00000004)
+[21:34:28.319]        // -> [ACCESS_POINT_VAL <= 0x0079002F]
+[21:34:28.319]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:34:28.319]      __ap = 0; //lets make sure we reset the access point selection
+[21:34:28.320]        // -> [__ap <= 0x00000000]
+[21:34:28.321]    </block>
+[21:34:28.321]  </sequence>
+[21:34:28.321]  
+[21:34:28.338]  **********  Sequence "DebugDeviceUnlock"  (Context="Connect", Pname="", info="")
+[21:34:28.338]  
+[21:34:28.338]  <debugvars>
+[21:34:28.338]    // Pre-defined
+[21:34:28.338]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:34:28.338]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:34:28.338]    __dp=0x00000000
+[21:34:28.341]    __ap=0x00000000
+[21:34:28.341]    __traceout=0x00000000      (Trace Disabled)
+[21:34:28.342]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:34:28.342]    __FlashAddr=0x00000000
+[21:34:28.342]    __FlashLen=0x00000000
+[21:34:28.342]    __FlashArg=0x00000000
+[21:34:28.342]    __FlashOp=0x00000000
+[21:34:28.342]    __Result=0x00000000
+[21:34:28.342]  </debugvars>
+[21:34:28.342]  
+[21:34:28.342]  <sequence name="DebugDeviceUnlock" Pname="" disable="false" info="">
+[21:34:28.342]    <block atomic="false" info="">
+[21:34:28.342]      __var deviceID = 0;
+[21:34:28.342]        // -> [deviceID <= 0x00000000]
+[21:34:28.342]      __var version = 0;
+[21:34:28.342]        // -> [version <= 0x00000000]
+[21:34:28.342]      __var partNum = 0;
+[21:34:28.342]        // -> [partNum <= 0x00000000]
+[21:34:28.342]      __var manuf = 0;
+[21:34:28.342]        // -> [manuf <= 0x00000000]
+[21:34:28.342]      __var isMSPM0G1X0X_G3X0X = 0;
+[21:34:28.342]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000000]
+[21:34:28.342]      __var isProduction = 0;
+[21:34:28.342]        // -> [isProduction <= 0x00000000]
+[21:34:28.342]      __var continueId = 0;
+[21:34:28.342]        // -> [continueId <= 0x00000000]
+[21:34:28.342]      deviceID =   Read32(0x41C40004);
+[21:34:28.350]        // -> [Read32(0x41C40004) => 0x2BB8802F]   (__dp=0x00000000, __ap=0x00000000)
+[21:34:28.350]        // -> [deviceID <= 0x2BB8802F]
+[21:34:28.350]      version = deviceID >> 28;
+[21:34:28.350]        // -> [version <= 0x00000002]
+[21:34:28.350]      partNum = (deviceID & 0x0FFFF000) >> 12;
+[21:34:28.350]        // -> [partNum <= 0x0000BB88]
+[21:34:28.350]      manuf = (deviceID & 0x00000FFE) >> 1;
+[21:34:28.352]        // -> [manuf <= 0x00000017]
+[21:34:28.352]      isMSPM0G1X0X_G3X0X = (partNum == 0xBB88) && (manuf == 0x17);
+[21:34:28.352]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000001]
+[21:34:28.352]      isProduction = (version > 0);
+[21:34:28.352]        // -> [isProduction <= 0x00000001]
+[21:34:28.352]    </block>
+[21:34:28.352]    <control if="!isMSPM0G1X0X_G3X0X" while="" timeout="0" info="">
+[21:34:28.352]      // if-block "!isMSPM0G1X0X_G3X0X"
+[21:34:28.353]        // =>  FALSE
+[21:34:28.353]      // skip if-block "!isMSPM0G1X0X_G3X0X"
+[21:34:28.353]    </control>
+[21:34:28.353]    <control if="continueId == 4" while="" timeout="0" info="">
+[21:34:28.353]      // if-block "continueId == 4"
+[21:34:28.353]        // =>  FALSE
+[21:34:28.353]      // skip if-block "continueId == 4"
+[21:34:28.353]    </control>
+[21:34:28.353]    <control if="!isProduction" while="" timeout="0" info="">
+[21:34:28.353]      // if-block "!isProduction"
+[21:34:28.353]        // =>  FALSE
+[21:34:28.353]      // skip if-block "!isProduction"
+[21:34:28.354]    </control>
+[21:34:28.354]  </sequence>
+[21:34:28.354]  
+[21:39:16.719]  **********  Sequence "DebugPortSetup"  (Context="Connect", Pname="", info="")
+[21:39:16.719]  
+[21:39:16.724]  <debugvars>
+[21:39:16.724]    // Pre-defined
+[21:39:16.725]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:39:16.725]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:39:16.725]    __dp=0x00000000
+[21:39:16.725]    __ap=0x00000000
+[21:39:16.725]    __traceout=0x00000000      (Trace Disabled)
+[21:39:16.725]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:39:16.725]    __FlashAddr=0x00000000
+[21:39:16.725]    __FlashLen=0x00000000
+[21:39:16.725]    __FlashArg=0x00000000
+[21:39:16.726]    __FlashOp=0x00000000
+[21:39:16.726]    __Result=0x00000000
+[21:39:16.726]  </debugvars>
+[21:39:16.726]  
+[21:39:16.726]  <sequence name="DebugPortSetup" Pname="" disable="false" info="">
+[21:39:16.726]    <block atomic="false" info="">
+[21:39:16.726]      __var isSWJ      = ((__protocol & 0x00010000) != 0);
+[21:39:16.726]        // -> [isSWJ <= 0x00000001]
+[21:39:16.726]      __var hasDormant = __protocol & 0x00020000;
+[21:39:16.726]        // -> [hasDormant <= 0x00000000]
+[21:39:16.727]      __var protType   = __protocol & 0x0000FFFF;
+[21:39:16.727]        // -> [protType <= 0x00000002]
+[21:39:16.727]    </block>
+[21:39:16.727]    <control if="protType == 1" while="" timeout="0" info="">
+[21:39:16.727]      // if-block "protType == 1"
+[21:39:16.727]        // =>  FALSE
+[21:39:16.727]      // skip if-block "protType == 1"
+[21:39:16.727]    </control>
+[21:39:16.727]    <control if="protType == 2" while="" timeout="0" info="">
+[21:39:16.727]      // if-block "protType == 2"
+[21:39:16.728]        // =>  TRUE
+[21:39:16.728]      <control if="isSWJ" while="" timeout="0" info="">
+[21:39:16.728]        // if-block "isSWJ"
+[21:39:16.728]          // =>  TRUE
+[21:39:16.728]        <control if="hasDormant" while="" timeout="0" info="">
+[21:39:16.728]          // if-block "hasDormant"
+[21:39:16.728]            // =>  FALSE
+[21:39:16.728]          // skip if-block "hasDormant"
+[21:39:16.728]        </control>
+[21:39:16.728]        <control if="!hasDormant" while="" timeout="0" info="">
+[21:39:16.728]          // if-block "!hasDormant"
+[21:39:16.728]            // =>  TRUE
+[21:39:16.728]          <block atomic="false" info="">
+[21:39:16.729]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //lets put the JTAG line in a reset state
+[21:39:16.730]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:39:16.730]            DAP_SWJ_Sequence(16,0xE73C); //SWD to JTAG, this is to ensure the state machine is initialized
+[21:39:16.730]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E73C)]
+[21:39:16.730]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //Put it back in reset
+[21:39:16.734]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:39:16.734]            DAP_SWJ_Sequence(16, 0xE79E); //JTAG to SWD switch
+[21:39:16.734]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E79E)]
+[21:39:16.734]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF);  //Ensure the switch is successful 
+[21:39:16.738]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:39:16.738]            DAP_SWJ_Sequence(7,  0x00); //Give the line some time to initialize
+[21:39:16.738]              // -> [DAP_SWJ_Sequence(7, 0x0000000000000000)]
+[21:39:16.738]          </block>
+[21:39:16.738]          // end if-block "!hasDormant"
+[21:39:16.738]        </control>
+[21:39:16.738]        // end if-block "isSWJ"
+[21:39:16.738]      </control>
+[21:39:16.738]      <control if="!isSWJ" while="" timeout="0" info="">
+[21:39:16.738]        // if-block "!isSWJ"
+[21:39:16.738]          // =>  FALSE
+[21:39:16.738]        // skip if-block "!isSWJ"
+[21:39:16.738]      </control>
+[21:39:16.738]      <block atomic="false" info="">
+[21:39:16.738]        ReadDP(0x0);
+[21:39:16.742]          // -> [ReadDP(0x00000000) => 0x6BA02477]   (__dp=0x00000000)
+[21:39:16.742]      </block>
+[21:39:16.742]      // end if-block "protType == 2"
+[21:39:16.742]    </control>
+[21:39:16.742]  </sequence>
+[21:39:16.742]  
+[21:39:16.746]  **********  Sequence "DebugPortStart"  (Context="Connect", Pname="", info="")
+[21:39:16.746]  
+[21:39:16.746]  <debugvars>
+[21:39:16.746]    // Pre-defined
+[21:39:16.746]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:39:16.746]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:39:16.750]    __dp=0x00000000
+[21:39:16.750]    __ap=0x00000000
+[21:39:16.751]    __traceout=0x00000000      (Trace Disabled)
+[21:39:16.751]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:39:16.751]    __FlashAddr=0x00000000
+[21:39:16.751]    __FlashLen=0x00000000
+[21:39:16.752]    __FlashArg=0x00000000
+[21:39:16.752]    __FlashOp=0x00000000
+[21:39:16.752]    __Result=0x00000000
+[21:39:16.752]  </debugvars>
+[21:39:16.752]  
+[21:39:16.752]  <sequence name="DebugPortStart" Pname="" disable="false" info="">
+[21:39:16.752]    <block atomic="false" info="">
+[21:39:16.752]      __var SW_DP_ABORT       = 0x0;
+[21:39:16.752]        // -> [SW_DP_ABORT <= 0x00000000]
+[21:39:16.752]      __var DP_CTRL_STAT      = 0x4;
+[21:39:16.752]        // -> [DP_CTRL_STAT <= 0x00000004]
+[21:39:16.752]      __var DP_SELECT         = 0x8;
+[21:39:16.753]        // -> [DP_SELECT <= 0x00000008]
+[21:39:16.753]      __var powered_down      = 0;
+[21:39:16.753]        // -> [powered_down <= 0x00000000]
+[21:39:16.753]      WriteDP(DP_SELECT, 0x00000000);
+[21:39:16.754]        // -> [WriteDP(0x00000008, 0x00000000)]   (__dp=0x00000000)
+[21:39:16.754]      powered_down = ((ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000);
+[21:39:16.754]        // -> [ReadDP(0x00000004) => 0x00000040]   (__dp=0x00000000)
+[21:39:16.754]        // -> [powered_down <= 0x00000001]
+[21:39:16.754]    </block>
+[21:39:16.754]    <control if="powered_down" while="" timeout="0" info="">
+[21:39:16.754]      // if-block "powered_down"
+[21:39:16.754]        // =>  TRUE
+[21:39:16.754]      <block atomic="false" info="">
+[21:39:16.754]        Message(0, "Debug/System power-up request sent");
+[21:39:16.758]        WriteDP(DP_CTRL_STAT, 0x50000000);
+[21:39:16.758]          // -> [WriteDP(0x00000004, 0x50000000)]   (__dp=0x00000000)
+[21:39:16.762]      </block>
+[21:39:16.762]      <control if="" while="(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000" timeout="1000000" info="">
+[21:39:16.762]        // while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"  (timeout="1000000")
+[21:39:16.762]          // -> [ReadDP(0x00000004) => 0xF0000040]   (__dp=0x00000000)
+[21:39:16.762]        // while-condition  =>  FALSE
+[21:39:16.762]        // end while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"
+[21:39:16.762]      </control>
+[21:39:16.762]      <control if="(__protocol & 0xFFFF) == 1" while="" timeout="0" info="">
+[21:39:16.762]        // if-block "(__protocol & 0xFFFF) == 1"
+[21:39:16.762]          // =>  FALSE
+[21:39:16.762]        // skip if-block "(__protocol & 0xFFFF) == 1"
+[21:39:16.762]      </control>
+[21:39:16.762]      <control if="(__protocol & 0xFFFF) == 2" while="" timeout="0" info="">
+[21:39:16.762]        // if-block "(__protocol & 0xFFFF) == 2"
+[21:39:16.762]          // =>  TRUE
+[21:39:16.762]        <block atomic="false" info="">
+[21:39:16.762]          Message(0, "executing SWD power up");
+[21:39:16.762]          WriteDP(DP_CTRL_STAT, 0x50000F00);
+[21:39:16.768]            // -> [WriteDP(0x00000004, 0x50000F00)]   (__dp=0x00000000)
+[21:39:16.768]          WriteDP(SW_DP_ABORT, 0x0000001E);
+[21:39:16.770]            // -> [WriteDP(0x00000000, 0x0000001E)]   (__dp=0x00000000)
+[21:39:16.770]        </block>
+[21:39:16.770]        // end if-block "(__protocol & 0xFFFF) == 2"
+[21:39:16.770]      </control>
+[21:39:16.770]      // end if-block "powered_down"
+[21:39:16.770]    </control>
+[21:39:16.770]    <block atomic="false" info="">
+[21:39:16.770]      __var DEBUG_PORT_VAL    = 0;
+[21:39:16.770]        // -> [DEBUG_PORT_VAL <= 0x00000000]
+[21:39:16.771]      __var ACCESS_POINT_VAL  = 0;
+[21:39:16.771]        // -> [ACCESS_POINT_VAL <= 0x00000000]
+[21:39:16.771]      __ap = 1; 
+[21:39:16.771]        // -> [__ap <= 0x00000001]
+[21:39:16.771]      WriteAP(0x0C, 0x04); //lets use the mini pwr-ap as backup
+[21:39:16.774]        // -> [WriteAP(0x0000000C, 0x00000004)]   (__dp=0x00000000, __ap=0x00000001)
+[21:39:16.774]      __ap = 4;
+[21:39:16.774]        // -> [__ap <= 0x00000004]
+[21:39:16.774]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:39:16.778]        // -> [ReadAP(0x00000000) => 0x00080027]   (__dp=0x00000000, __ap=0x00000004)
+[21:39:16.778]        // -> [ACCESS_POINT_VAL <= 0x00080027]
+[21:39:16.778]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:39:16.782]    </block>
+[21:39:16.783]    <block atomic="false" info="">
+[21:39:16.783]      __var nReset = 0x80;
+[21:39:16.783]        // -> [nReset <= 0x00000080]
+[21:39:16.783]      __var canReadPins = 0;
+[21:39:16.783]        // -> [canReadPins <= 0x00000000]
+[21:39:16.783]      canReadPins = (DAP_SWJ_Pins(0x00, nReset, 0) != 0xFFFFFFFF);
+[21:39:16.785]        // -> [DAP_SWJ_Pins(0x00, 0x80, 0) => 0x03]   (Out: nRESET=0  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=0)
+[21:39:16.785]        // -> [canReadPins <= 0x00000001]
+[21:39:16.786]    </block>
+[21:39:16.786]    <control if="" while="1" timeout="200" info="">
+[21:39:16.786]      // while "1"  (timeout="200")
+[21:39:16.786]      // while-condition  =>  TRUE
+[21:39:16.786]      // while "1"  (timeout="200")
+[21:39:16.786]      // while-condition  =>  TRUE
+[21:39:16.786]      // while "1"  (timeout="200")
+[21:39:16.786]      // while-condition  =>  TRUE
+[21:39:16.786]      // while "1"  (timeout="200")
+[21:39:16.786]      // while-condition  =>  TRUE
+[21:39:16.787]      // while "1"  (timeout="200")
+[21:39:16.787]      // while-condition  =>  TRUE
+[21:39:16.787]      // while "1"  (timeout="200")
+[21:39:16.787]      // while-condition  =>  TRUE
+[21:39:16.787]      // while "1"  (timeout="200")
+[21:39:16.787]      // while-condition  =>  TRUE
+[21:39:16.787]      // while "1"  (timeout="200")
+[21:39:16.787]      // while-condition  =>  TRUE
+[21:39:16.788]      // while "1"  (timeout="200")
+[21:39:16.788]      // while-condition  =>  TRUE
+[21:39:16.788]      // while "1"  (timeout="200")
+[21:39:16.788]      // while-condition  =>  TRUE
+[21:39:16.788]      // while "1"  (timeout="200")
+[21:39:16.788]      // while  =>  TIMEOUT
+[21:39:16.788]      // end while "1"
+[21:39:16.788]    </control>
+[21:39:16.788]    <control if="canReadPins" while="" timeout="0" info="">
+[21:39:16.788]      // if-block "canReadPins"
+[21:39:16.788]        // =>  TRUE
+[21:39:16.789]      <control if="" while="(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0" timeout="1000000" info="">
+[21:39:16.789]        // while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"  (timeout="1000000")
+[21:39:16.790]          // -> [DAP_SWJ_Pins(0x80, 0x80, 0) => 0x83]   (Out: nRESET=1  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=1)
+[21:39:16.790]        // while-condition  =>  FALSE
+[21:39:16.790]        // end while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"
+[21:39:16.791]      </control>
+[21:39:16.791]      // end if-block "canReadPins"
+[21:39:16.791]    </control>
+[21:39:16.791]    <control if="!canReadPins" while="" timeout="0" info="">
+[21:39:16.791]      // if-block "!canReadPins"
+[21:39:16.791]        // =>  FALSE
+[21:39:16.791]      // skip if-block "!canReadPins"
+[21:39:16.791]    </control>
+[21:39:16.791]    <control if="(ACCESS_POINT_VAL & 0x00E00000) == 0" while="" timeout="0" info="">
+[21:39:16.791]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:39:16.791]        // =>  TRUE
+[21:39:16.791]      <block atomic="false" info="">
+[21:39:16.791]        WriteAP(0x00, 0x190008);
+[21:39:16.791]          // -> [WriteAP(0x00000000, 0x00190008)]   (__dp=0x00000000, __ap=0x00000004)
+[21:39:16.791]        WriteAP(0xF0, 0x01);
+[21:39:16.795]          // -> [WriteAP(0x000000F0, 0x00000001)]   (__dp=0x00000000, __ap=0x00000004)
+[21:39:16.795]      </block>
+[21:39:16.795]      // end if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:39:16.795]    </control>
+[21:39:16.795]    <control if="(ACCESS_POINT_VAL & 0x00E00000) != 0" while="" timeout="0" info="">
+[21:39:16.795]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:39:16.795]        // =>  FALSE
+[21:39:16.795]      // skip if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:39:16.795]    </control>
+[21:39:16.795]    <block atomic="false" info="">
+[21:39:16.795]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:39:16.802]        // -> [ReadAP(0x00000000) => 0x0079002F]   (__dp=0x00000000, __ap=0x00000004)
+[21:39:16.803]        // -> [ACCESS_POINT_VAL <= 0x0079002F]
+[21:39:16.803]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:39:16.803]      __ap = 0; //lets make sure we reset the access point selection
+[21:39:16.806]        // -> [__ap <= 0x00000000]
+[21:39:16.806]    </block>
+[21:39:16.806]  </sequence>
+[21:39:16.806]  
+[21:39:16.822]  **********  Sequence "DebugDeviceUnlock"  (Context="Connect", Pname="", info="")
+[21:39:16.826]  
+[21:39:16.826]  <debugvars>
+[21:39:16.826]    // Pre-defined
+[21:39:16.826]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:39:16.826]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:39:16.826]    __dp=0x00000000
+[21:39:16.826]    __ap=0x00000000
+[21:39:16.826]    __traceout=0x00000000      (Trace Disabled)
+[21:39:16.826]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:39:16.826]    __FlashAddr=0x00000000
+[21:39:16.826]    __FlashLen=0x00000000
+[21:39:16.826]    __FlashArg=0x00000000
+[21:39:16.826]    __FlashOp=0x00000000
+[21:39:16.826]    __Result=0x00000000
+[21:39:16.826]  </debugvars>
+[21:39:16.826]  
+[21:39:16.826]  <sequence name="DebugDeviceUnlock" Pname="" disable="false" info="">
+[21:39:16.826]    <block atomic="false" info="">
+[21:39:16.826]      __var deviceID = 0;
+[21:39:16.826]        // -> [deviceID <= 0x00000000]
+[21:39:16.826]      __var version = 0;
+[21:39:16.826]        // -> [version <= 0x00000000]
+[21:39:16.826]      __var partNum = 0;
+[21:39:16.826]        // -> [partNum <= 0x00000000]
+[21:39:16.826]      __var manuf = 0;
+[21:39:16.826]        // -> [manuf <= 0x00000000]
+[21:39:16.826]      __var isMSPM0G1X0X_G3X0X = 0;
+[21:39:16.826]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000000]
+[21:39:16.826]      __var isProduction = 0;
+[21:39:16.826]        // -> [isProduction <= 0x00000000]
+[21:39:16.826]      __var continueId = 0;
+[21:39:16.826]        // -> [continueId <= 0x00000000]
+[21:39:16.826]      deviceID =   Read32(0x41C40004);
+[21:39:16.836]        // -> [Read32(0x41C40004) => 0x2BB8802F]   (__dp=0x00000000, __ap=0x00000000)
+[21:39:16.836]        // -> [deviceID <= 0x2BB8802F]
+[21:39:16.836]      version = deviceID >> 28;
+[21:39:16.836]        // -> [version <= 0x00000002]
+[21:39:16.838]      partNum = (deviceID & 0x0FFFF000) >> 12;
+[21:39:16.838]        // -> [partNum <= 0x0000BB88]
+[21:39:16.838]      manuf = (deviceID & 0x00000FFE) >> 1;
+[21:39:16.838]        // -> [manuf <= 0x00000017]
+[21:39:16.838]      isMSPM0G1X0X_G3X0X = (partNum == 0xBB88) && (manuf == 0x17);
+[21:39:16.839]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000001]
+[21:39:16.839]      isProduction = (version > 0);
+[21:39:16.839]        // -> [isProduction <= 0x00000001]
+[21:39:16.839]    </block>
+[21:39:16.839]    <control if="!isMSPM0G1X0X_G3X0X" while="" timeout="0" info="">
+[21:39:16.839]      // if-block "!isMSPM0G1X0X_G3X0X"
+[21:39:16.839]        // =>  FALSE
+[21:39:16.839]      // skip if-block "!isMSPM0G1X0X_G3X0X"
+[21:39:16.839]    </control>
+[21:39:16.839]    <control if="continueId == 4" while="" timeout="0" info="">
+[21:39:16.840]      // if-block "continueId == 4"
+[21:39:16.840]        // =>  FALSE
+[21:39:16.840]      // skip if-block "continueId == 4"
+[21:39:16.840]    </control>
+[21:39:16.840]    <control if="!isProduction" while="" timeout="0" info="">
+[21:39:16.840]      // if-block "!isProduction"
+[21:39:16.840]        // =>  FALSE
+[21:39:16.840]      // skip if-block "!isProduction"
+[21:39:16.840]    </control>
+[21:39:16.840]  </sequence>
+[21:39:16.840]  
+[21:49:22.810]  **********  Sequence "DebugPortSetup"  (Context="Connect", Pname="", info="")
+[21:49:22.810]  
+[21:49:22.815]  <debugvars>
+[21:49:22.815]    // Pre-defined
+[21:49:22.815]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:49:22.815]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:49:22.815]    __dp=0x00000000
+[21:49:22.815]    __ap=0x00000000
+[21:49:22.818]    __traceout=0x00000000      (Trace Disabled)
+[21:49:22.818]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:49:22.818]    __FlashAddr=0x00000000
+[21:49:22.818]    __FlashLen=0x00000000
+[21:49:22.818]    __FlashArg=0x00000000
+[21:49:22.818]    __FlashOp=0x00000000
+[21:49:22.818]    __Result=0x00000000
+[21:49:22.818]  </debugvars>
+[21:49:22.818]  
+[21:49:22.818]  <sequence name="DebugPortSetup" Pname="" disable="false" info="">
+[21:49:22.818]    <block atomic="false" info="">
+[21:49:22.818]      __var isSWJ      = ((__protocol & 0x00010000) != 0);
+[21:49:22.818]        // -> [isSWJ <= 0x00000001]
+[21:49:22.818]      __var hasDormant = __protocol & 0x00020000;
+[21:49:22.818]        // -> [hasDormant <= 0x00000000]
+[21:49:22.818]      __var protType   = __protocol & 0x0000FFFF;
+[21:49:22.818]        // -> [protType <= 0x00000002]
+[21:49:22.818]    </block>
+[21:49:22.818]    <control if="protType == 1" while="" timeout="0" info="">
+[21:49:22.818]      // if-block "protType == 1"
+[21:49:22.818]        // =>  FALSE
+[21:49:22.818]      // skip if-block "protType == 1"
+[21:49:22.818]    </control>
+[21:49:22.818]    <control if="protType == 2" while="" timeout="0" info="">
+[21:49:22.818]      // if-block "protType == 2"
+[21:49:22.818]        // =>  TRUE
+[21:49:22.818]      <control if="isSWJ" while="" timeout="0" info="">
+[21:49:22.818]        // if-block "isSWJ"
+[21:49:22.818]          // =>  TRUE
+[21:49:22.818]        <control if="hasDormant" while="" timeout="0" info="">
+[21:49:22.818]          // if-block "hasDormant"
+[21:49:22.818]            // =>  FALSE
+[21:49:22.818]          // skip if-block "hasDormant"
+[21:49:22.818]        </control>
+[21:49:22.818]        <control if="!hasDormant" while="" timeout="0" info="">
+[21:49:22.818]          // if-block "!hasDormant"
+[21:49:22.818]            // =>  TRUE
+[21:49:22.818]          <block atomic="false" info="">
+[21:49:22.818]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //lets put the JTAG line in a reset state
+[21:49:22.822]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:49:22.822]            DAP_SWJ_Sequence(16,0xE73C); //SWD to JTAG, this is to ensure the state machine is initialized
+[21:49:22.822]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E73C)]
+[21:49:22.822]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //Put it back in reset
+[21:49:22.826]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:49:22.826]            DAP_SWJ_Sequence(16, 0xE79E); //JTAG to SWD switch
+[21:49:22.826]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E79E)]
+[21:49:22.826]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF);  //Ensure the switch is successful 
+[21:49:22.831]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:49:22.831]            DAP_SWJ_Sequence(7,  0x00); //Give the line some time to initialize
+[21:49:22.833]              // -> [DAP_SWJ_Sequence(7, 0x0000000000000000)]
+[21:49:22.833]          </block>
+[21:49:22.834]          // end if-block "!hasDormant"
+[21:49:22.834]        </control>
+[21:49:22.834]        // end if-block "isSWJ"
+[21:49:22.834]      </control>
+[21:49:22.834]      <control if="!isSWJ" while="" timeout="0" info="">
+[21:49:22.834]        // if-block "!isSWJ"
+[21:49:22.834]          // =>  FALSE
+[21:49:22.834]        // skip if-block "!isSWJ"
+[21:49:22.834]      </control>
+[21:49:22.834]      <block atomic="false" info="">
+[21:49:22.834]        ReadDP(0x0);
+[21:49:22.834]          // -> [ReadDP(0x00000000) => 0x6BA02477]   (__dp=0x00000000)
+[21:49:22.834]      </block>
+[21:49:22.837]      // end if-block "protType == 2"
+[21:49:22.837]    </control>
+[21:49:22.837]  </sequence>
+[21:49:22.837]  
+[21:49:22.838]  **********  Sequence "DebugPortStart"  (Context="Connect", Pname="", info="")
+[21:49:22.838]  
+[21:49:22.842]  <debugvars>
+[21:49:22.842]    // Pre-defined
+[21:49:22.842]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:49:22.842]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:49:22.842]    __dp=0x00000000
+[21:49:22.842]    __ap=0x00000000
+[21:49:22.842]    __traceout=0x00000000      (Trace Disabled)
+[21:49:22.842]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:49:22.842]    __FlashAddr=0x00000000
+[21:49:22.842]    __FlashLen=0x00000000
+[21:49:22.842]    __FlashArg=0x00000000
+[21:49:22.842]    __FlashOp=0x00000000
+[21:49:22.842]    __Result=0x00000000
+[21:49:22.842]  </debugvars>
+[21:49:22.842]  
+[21:49:22.842]  <sequence name="DebugPortStart" Pname="" disable="false" info="">
+[21:49:22.842]    <block atomic="false" info="">
+[21:49:22.842]      __var SW_DP_ABORT       = 0x0;
+[21:49:22.842]        // -> [SW_DP_ABORT <= 0x00000000]
+[21:49:22.842]      __var DP_CTRL_STAT      = 0x4;
+[21:49:22.842]        // -> [DP_CTRL_STAT <= 0x00000004]
+[21:49:22.842]      __var DP_SELECT         = 0x8;
+[21:49:22.842]        // -> [DP_SELECT <= 0x00000008]
+[21:49:22.842]      __var powered_down      = 0;
+[21:49:22.842]        // -> [powered_down <= 0x00000000]
+[21:49:22.842]      WriteDP(DP_SELECT, 0x00000000);
+[21:49:22.846]        // -> [WriteDP(0x00000008, 0x00000000)]   (__dp=0x00000000)
+[21:49:22.846]      powered_down = ((ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000);
+[21:49:22.848]        // -> [ReadDP(0x00000004) => 0x00000040]   (__dp=0x00000000)
+[21:49:22.848]        // -> [powered_down <= 0x00000001]
+[21:49:22.849]    </block>
+[21:49:22.849]    <control if="powered_down" while="" timeout="0" info="">
+[21:49:22.849]      // if-block "powered_down"
+[21:49:22.849]        // =>  TRUE
+[21:49:22.849]      <block atomic="false" info="">
+[21:49:22.849]        Message(0, "Debug/System power-up request sent");
+[21:49:22.849]        WriteDP(DP_CTRL_STAT, 0x50000000);
+[21:49:22.852]          // -> [WriteDP(0x00000004, 0x50000000)]   (__dp=0x00000000)
+[21:49:22.852]      </block>
+[21:49:22.853]      <control if="" while="(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000" timeout="1000000" info="">
+[21:49:22.853]        // while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"  (timeout="1000000")
+[21:49:22.854]          // -> [ReadDP(0x00000004) => 0xF0000040]   (__dp=0x00000000)
+[21:49:22.854]        // while-condition  =>  FALSE
+[21:49:22.855]        // end while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"
+[21:49:22.855]      </control>
+[21:49:22.855]      <control if="(__protocol & 0xFFFF) == 1" while="" timeout="0" info="">
+[21:49:22.855]        // if-block "(__protocol & 0xFFFF) == 1"
+[21:49:22.855]          // =>  FALSE
+[21:49:22.855]        // skip if-block "(__protocol & 0xFFFF) == 1"
+[21:49:22.855]      </control>
+[21:49:22.855]      <control if="(__protocol & 0xFFFF) == 2" while="" timeout="0" info="">
+[21:49:22.855]        // if-block "(__protocol & 0xFFFF) == 2"
+[21:49:22.855]          // =>  TRUE
+[21:49:22.856]        <block atomic="false" info="">
+[21:49:22.856]          Message(0, "executing SWD power up");
+[21:49:22.856]          WriteDP(DP_CTRL_STAT, 0x50000F00);
+[21:49:22.857]            // -> [WriteDP(0x00000004, 0x50000F00)]   (__dp=0x00000000)
+[21:49:22.857]          WriteDP(SW_DP_ABORT, 0x0000001E);
+[21:49:22.861]            // -> [WriteDP(0x00000000, 0x0000001E)]   (__dp=0x00000000)
+[21:49:22.861]        </block>
+[21:49:22.861]        // end if-block "(__protocol & 0xFFFF) == 2"
+[21:49:22.861]      </control>
+[21:49:22.861]      // end if-block "powered_down"
+[21:49:22.861]    </control>
+[21:49:22.861]    <block atomic="false" info="">
+[21:49:22.861]      __var DEBUG_PORT_VAL    = 0;
+[21:49:22.861]        // -> [DEBUG_PORT_VAL <= 0x00000000]
+[21:49:22.861]      __var ACCESS_POINT_VAL  = 0;
+[21:49:22.861]        // -> [ACCESS_POINT_VAL <= 0x00000000]
+[21:49:22.861]      __ap = 1; 
+[21:49:22.861]        // -> [__ap <= 0x00000001]
+[21:49:22.861]      WriteAP(0x0C, 0x04); //lets use the mini pwr-ap as backup
+[21:49:22.866]        // -> [WriteAP(0x0000000C, 0x00000004)]   (__dp=0x00000000, __ap=0x00000001)
+[21:49:22.866]      __ap = 4;
+[21:49:22.867]        // -> [__ap <= 0x00000004]
+[21:49:22.867]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:49:22.870]        // -> [ReadAP(0x00000000) => 0x00080027]   (__dp=0x00000000, __ap=0x00000004)
+[21:49:22.870]        // -> [ACCESS_POINT_VAL <= 0x00080027]
+[21:49:22.870]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:49:22.870]    </block>
+[21:49:22.870]    <block atomic="false" info="">
+[21:49:22.870]      __var nReset = 0x80;
+[21:49:22.870]        // -> [nReset <= 0x00000080]
+[21:49:22.870]      __var canReadPins = 0;
+[21:49:22.870]        // -> [canReadPins <= 0x00000000]
+[21:49:22.870]      canReadPins = (DAP_SWJ_Pins(0x00, nReset, 0) != 0xFFFFFFFF);
+[21:49:22.874]        // -> [DAP_SWJ_Pins(0x00, 0x80, 0) => 0x03]   (Out: nRESET=0  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=0)
+[21:49:22.874]        // -> [canReadPins <= 0x00000001]
+[21:49:22.874]    </block>
+[21:49:22.874]    <control if="" while="1" timeout="200" info="">
+[21:49:22.874]      // while "1"  (timeout="200")
+[21:49:22.874]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.875]      // while-condition  =>  TRUE
+[21:49:22.875]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.878]      // while-condition  =>  TRUE
+[21:49:22.878]      // while "1"  (timeout="200")
+[21:49:22.882]      // while-condition  =>  TRUE
+[21:49:22.882]      // while "1"  (timeout="200")
+[21:49:22.882]      // while  =>  TIMEOUT
+[21:49:22.882]      // end while "1"
+[21:49:22.882]    </control>
+[21:49:22.882]    <control if="canReadPins" while="" timeout="0" info="">
+[21:49:22.882]      // if-block "canReadPins"
+[21:49:22.882]        // =>  TRUE
+[21:49:22.882]      <control if="" while="(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0" timeout="1000000" info="">
+[21:49:22.882]        // while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"  (timeout="1000000")
+[21:49:22.882]          // -> [DAP_SWJ_Pins(0x80, 0x80, 0) => 0x83]   (Out: nRESET=1  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=1)
+[21:49:22.882]        // while-condition  =>  FALSE
+[21:49:22.882]        // end while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"
+[21:49:22.882]      </control>
+[21:49:22.882]      // end if-block "canReadPins"
+[21:49:22.882]    </control>
+[21:49:22.882]    <control if="!canReadPins" while="" timeout="0" info="">
+[21:49:22.882]      // if-block "!canReadPins"
+[21:49:22.882]        // =>  FALSE
+[21:49:22.882]      // skip if-block "!canReadPins"
+[21:49:22.882]    </control>
+[21:49:22.882]    <control if="(ACCESS_POINT_VAL & 0x00E00000) == 0" while="" timeout="0" info="">
+[21:49:22.882]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:49:22.882]        // =>  TRUE
+[21:49:22.882]      <block atomic="false" info="">
+[21:49:22.882]        WriteAP(0x00, 0x190008);
+[21:49:22.886]          // -> [WriteAP(0x00000000, 0x00190008)]   (__dp=0x00000000, __ap=0x00000004)
+[21:49:22.886]        WriteAP(0xF0, 0x01);
+[21:49:22.890]          // -> [WriteAP(0x000000F0, 0x00000001)]   (__dp=0x00000000, __ap=0x00000004)
+[21:49:22.890]      </block>
+[21:49:22.890]      // end if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:49:22.890]    </control>
+[21:49:22.890]    <control if="(ACCESS_POINT_VAL & 0x00E00000) != 0" while="" timeout="0" info="">
+[21:49:22.890]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:49:22.890]        // =>  FALSE
+[21:49:22.890]      // skip if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:49:22.890]    </control>
+[21:49:22.890]    <block atomic="false" info="">
+[21:49:22.890]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:49:22.894]        // -> [ReadAP(0x00000000) => 0x0079002F]   (__dp=0x00000000, __ap=0x00000004)
+[21:49:22.894]        // -> [ACCESS_POINT_VAL <= 0x0079002F]
+[21:49:22.894]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:49:22.898]      __ap = 0; //lets make sure we reset the access point selection
+[21:49:22.898]        // -> [__ap <= 0x00000000]
+[21:49:22.898]    </block>
+[21:49:22.898]  </sequence>
+[21:49:22.898]  
+[21:49:22.919]  **********  Sequence "DebugDeviceUnlock"  (Context="Connect", Pname="", info="")
+[21:49:22.919]  
+[21:49:22.919]  <debugvars>
+[21:49:22.919]    // Pre-defined
+[21:49:22.919]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:49:22.919]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:49:22.919]    __dp=0x00000000
+[21:49:22.919]    __ap=0x00000000
+[21:49:22.919]    __traceout=0x00000000      (Trace Disabled)
+[21:49:22.919]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:49:22.919]    __FlashAddr=0x00000000
+[21:49:22.919]    __FlashLen=0x00000000
+[21:49:22.919]    __FlashArg=0x00000000
+[21:49:22.919]    __FlashOp=0x00000000
+[21:49:22.919]    __Result=0x00000000
+[21:49:22.919]  </debugvars>
+[21:49:22.919]  
+[21:49:22.919]  <sequence name="DebugDeviceUnlock" Pname="" disable="false" info="">
+[21:49:22.919]    <block atomic="false" info="">
+[21:49:22.919]      __var deviceID = 0;
+[21:49:22.919]        // -> [deviceID <= 0x00000000]
+[21:49:22.919]      __var version = 0;
+[21:49:22.919]        // -> [version <= 0x00000000]
+[21:49:22.919]      __var partNum = 0;
+[21:49:22.919]        // -> [partNum <= 0x00000000]
+[21:49:22.919]      __var manuf = 0;
+[21:49:22.919]        // -> [manuf <= 0x00000000]
+[21:49:22.919]      __var isMSPM0G1X0X_G3X0X = 0;
+[21:49:22.919]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000000]
+[21:49:22.919]      __var isProduction = 0;
+[21:49:22.919]        // -> [isProduction <= 0x00000000]
+[21:49:22.919]      __var continueId = 0;
+[21:49:22.919]        // -> [continueId <= 0x00000000]
+[21:49:22.919]      deviceID =   Read32(0x41C40004);
+[21:49:22.927]        // -> [Read32(0x41C40004) => 0x2BB8802F]   (__dp=0x00000000, __ap=0x00000000)
+[21:49:22.927]        // -> [deviceID <= 0x2BB8802F]
+[21:49:22.927]      version = deviceID >> 28;
+[21:49:22.927]        // -> [version <= 0x00000002]
+[21:49:22.927]      partNum = (deviceID & 0x0FFFF000) >> 12;
+[21:49:22.927]        // -> [partNum <= 0x0000BB88]
+[21:49:22.927]      manuf = (deviceID & 0x00000FFE) >> 1;
+[21:49:22.927]        // -> [manuf <= 0x00000017]
+[21:49:22.927]      isMSPM0G1X0X_G3X0X = (partNum == 0xBB88) && (manuf == 0x17);
+[21:49:22.927]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000001]
+[21:49:22.927]      isProduction = (version > 0);
+[21:49:22.927]        // -> [isProduction <= 0x00000001]
+[21:49:22.927]    </block>
+[21:49:22.927]    <control if="!isMSPM0G1X0X_G3X0X" while="" timeout="0" info="">
+[21:49:22.927]      // if-block "!isMSPM0G1X0X_G3X0X"
+[21:49:22.927]        // =>  FALSE
+[21:49:22.927]      // skip if-block "!isMSPM0G1X0X_G3X0X"
+[21:49:22.927]    </control>
+[21:49:22.927]    <control if="continueId == 4" while="" timeout="0" info="">
+[21:49:22.927]      // if-block "continueId == 4"
+[21:49:22.927]        // =>  FALSE
+[21:49:22.927]      // skip if-block "continueId == 4"
+[21:49:22.927]    </control>
+[21:49:22.927]    <control if="!isProduction" while="" timeout="0" info="">
+[21:49:22.927]      // if-block "!isProduction"
+[21:49:22.927]        // =>  FALSE
+[21:49:22.927]      // skip if-block "!isProduction"
+[21:49:22.927]    </control>
+[21:49:22.927]  </sequence>
+[21:49:22.931]  
+[21:50:13.271]  **********  Sequence "DebugPortSetup"  (Context="Connect", Pname="", info="")
+[21:50:13.271]  
+[21:50:13.280]  <debugvars>
+[21:50:13.280]    // Pre-defined
+[21:50:13.280]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:50:13.280]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:50:13.280]    __dp=0x00000000
+[21:50:13.280]    __ap=0x00000000
+[21:50:13.280]    __traceout=0x00000000      (Trace Disabled)
+[21:50:13.280]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:50:13.280]    __FlashAddr=0x00000000
+[21:50:13.280]    __FlashLen=0x00000000
+[21:50:13.280]    __FlashArg=0x00000000
+[21:50:13.280]    __FlashOp=0x00000000
+[21:50:13.280]    __Result=0x00000000
+[21:50:13.280]  </debugvars>
+[21:50:13.283]  
+[21:50:13.283]  <sequence name="DebugPortSetup" Pname="" disable="false" info="">
+[21:50:13.283]    <block atomic="false" info="">
+[21:50:13.283]      __var isSWJ      = ((__protocol & 0x00010000) != 0);
+[21:50:13.283]        // -> [isSWJ <= 0x00000001]
+[21:50:13.283]      __var hasDormant = __protocol & 0x00020000;
+[21:50:13.283]        // -> [hasDormant <= 0x00000000]
+[21:50:13.283]      __var protType   = __protocol & 0x0000FFFF;
+[21:50:13.283]        // -> [protType <= 0x00000002]
+[21:50:13.283]    </block>
+[21:50:13.283]    <control if="protType == 1" while="" timeout="0" info="">
+[21:50:13.283]      // if-block "protType == 1"
+[21:50:13.283]        // =>  FALSE
+[21:50:13.283]      // skip if-block "protType == 1"
+[21:50:13.283]    </control>
+[21:50:13.283]    <control if="protType == 2" while="" timeout="0" info="">
+[21:50:13.283]      // if-block "protType == 2"
+[21:50:13.283]        // =>  TRUE
+[21:50:13.283]      <control if="isSWJ" while="" timeout="0" info="">
+[21:50:13.283]        // if-block "isSWJ"
+[21:50:13.283]          // =>  TRUE
+[21:50:13.283]        <control if="hasDormant" while="" timeout="0" info="">
+[21:50:13.283]          // if-block "hasDormant"
+[21:50:13.283]            // =>  FALSE
+[21:50:13.283]          // skip if-block "hasDormant"
+[21:50:13.283]        </control>
+[21:50:13.283]        <control if="!hasDormant" while="" timeout="0" info="">
+[21:50:13.283]          // if-block "!hasDormant"
+[21:50:13.283]            // =>  TRUE
+[21:50:13.283]          <block atomic="false" info="">
+[21:50:13.283]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //lets put the JTAG line in a reset state
+[21:50:13.288]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:50:13.288]            DAP_SWJ_Sequence(16,0xE73C); //SWD to JTAG, this is to ensure the state machine is initialized
+[21:50:13.288]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E73C)]
+[21:50:13.288]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //Put it back in reset
+[21:50:13.291]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:50:13.291]            DAP_SWJ_Sequence(16, 0xE79E); //JTAG to SWD switch
+[21:50:13.291]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E79E)]
+[21:50:13.291]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF);  //Ensure the switch is successful 
+[21:50:13.295]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:50:13.295]            DAP_SWJ_Sequence(7,  0x00); //Give the line some time to initialize
+[21:50:13.295]              // -> [DAP_SWJ_Sequence(7, 0x0000000000000000)]
+[21:50:13.295]          </block>
+[21:50:13.295]          // end if-block "!hasDormant"
+[21:50:13.299]        </control>
+[21:50:13.299]        // end if-block "isSWJ"
+[21:50:13.299]      </control>
+[21:50:13.299]      <control if="!isSWJ" while="" timeout="0" info="">
+[21:50:13.299]        // if-block "!isSWJ"
+[21:50:13.299]          // =>  FALSE
+[21:50:13.300]        // skip if-block "!isSWJ"
+[21:50:13.300]      </control>
+[21:50:13.300]      <block atomic="false" info="">
+[21:50:13.300]        ReadDP(0x0);
+[21:50:13.301]          // -> [ReadDP(0x00000000) => 0x6BA02477]   (__dp=0x00000000)
+[21:50:13.301]      </block>
+[21:50:13.301]      // end if-block "protType == 2"
+[21:50:13.301]    </control>
+[21:50:13.301]  </sequence>
+[21:50:13.301]  
+[21:50:13.303]  **********  Sequence "DebugPortStart"  (Context="Connect", Pname="", info="")
+[21:50:13.303]  
+[21:50:13.303]  <debugvars>
+[21:50:13.303]    // Pre-defined
+[21:50:13.303]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:50:13.303]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:50:13.303]    __dp=0x00000000
+[21:50:13.307]    __ap=0x00000000
+[21:50:13.307]    __traceout=0x00000000      (Trace Disabled)
+[21:50:13.307]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:50:13.307]    __FlashAddr=0x00000000
+[21:50:13.307]    __FlashLen=0x00000000
+[21:50:13.307]    __FlashArg=0x00000000
+[21:50:13.307]    __FlashOp=0x00000000
+[21:50:13.307]    __Result=0x00000000
+[21:50:13.307]  </debugvars>
+[21:50:13.307]  
+[21:50:13.307]  <sequence name="DebugPortStart" Pname="" disable="false" info="">
+[21:50:13.307]    <block atomic="false" info="">
+[21:50:13.307]      __var SW_DP_ABORT       = 0x0;
+[21:50:13.307]        // -> [SW_DP_ABORT <= 0x00000000]
+[21:50:13.307]      __var DP_CTRL_STAT      = 0x4;
+[21:50:13.307]        // -> [DP_CTRL_STAT <= 0x00000004]
+[21:50:13.307]      __var DP_SELECT         = 0x8;
+[21:50:13.307]        // -> [DP_SELECT <= 0x00000008]
+[21:50:13.307]      __var powered_down      = 0;
+[21:50:13.307]        // -> [powered_down <= 0x00000000]
+[21:50:13.307]      WriteDP(DP_SELECT, 0x00000000);
+[21:50:13.307]        // -> [WriteDP(0x00000008, 0x00000000)]   (__dp=0x00000000)
+[21:50:13.311]      powered_down = ((ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000);
+[21:50:13.311]        // -> [ReadDP(0x00000004) => 0x00000040]   (__dp=0x00000000)
+[21:50:13.311]        // -> [powered_down <= 0x00000001]
+[21:50:13.311]    </block>
+[21:50:13.311]    <control if="powered_down" while="" timeout="0" info="">
+[21:50:13.311]      // if-block "powered_down"
+[21:50:13.311]        // =>  TRUE
+[21:50:13.311]      <block atomic="false" info="">
+[21:50:13.311]        Message(0, "Debug/System power-up request sent");
+[21:50:13.315]        WriteDP(DP_CTRL_STAT, 0x50000000);
+[21:50:13.315]          // -> [WriteDP(0x00000004, 0x50000000)]   (__dp=0x00000000)
+[21:50:13.315]      </block>
+[21:50:13.315]      <control if="" while="(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000" timeout="1000000" info="">
+[21:50:13.315]        // while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"  (timeout="1000000")
+[21:50:13.319]          // -> [ReadDP(0x00000004) => 0xF0000040]   (__dp=0x00000000)
+[21:50:13.319]        // while-condition  =>  FALSE
+[21:50:13.319]        // end while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"
+[21:50:13.319]      </control>
+[21:50:13.319]      <control if="(__protocol & 0xFFFF) == 1" while="" timeout="0" info="">
+[21:50:13.319]        // if-block "(__protocol & 0xFFFF) == 1"
+[21:50:13.319]          // =>  FALSE
+[21:50:13.319]        // skip if-block "(__protocol & 0xFFFF) == 1"
+[21:50:13.319]      </control>
+[21:50:13.319]      <control if="(__protocol & 0xFFFF) == 2" while="" timeout="0" info="">
+[21:50:13.319]        // if-block "(__protocol & 0xFFFF) == 2"
+[21:50:13.319]          // =>  TRUE
+[21:50:13.319]        <block atomic="false" info="">
+[21:50:13.319]          Message(0, "executing SWD power up");
+[21:50:13.319]          WriteDP(DP_CTRL_STAT, 0x50000F00);
+[21:50:13.323]            // -> [WriteDP(0x00000004, 0x50000F00)]   (__dp=0x00000000)
+[21:50:13.323]          WriteDP(SW_DP_ABORT, 0x0000001E);
+[21:50:13.323]            // -> [WriteDP(0x00000000, 0x0000001E)]   (__dp=0x00000000)
+[21:50:13.327]        </block>
+[21:50:13.327]        // end if-block "(__protocol & 0xFFFF) == 2"
+[21:50:13.327]      </control>
+[21:50:13.327]      // end if-block "powered_down"
+[21:50:13.327]    </control>
+[21:50:13.327]    <block atomic="false" info="">
+[21:50:13.327]      __var DEBUG_PORT_VAL    = 0;
+[21:50:13.327]        // -> [DEBUG_PORT_VAL <= 0x00000000]
+[21:50:13.327]      __var ACCESS_POINT_VAL  = 0;
+[21:50:13.327]        // -> [ACCESS_POINT_VAL <= 0x00000000]
+[21:50:13.327]      __ap = 1; 
+[21:50:13.327]        // -> [__ap <= 0x00000001]
+[21:50:13.327]      WriteAP(0x0C, 0x04); //lets use the mini pwr-ap as backup
+[21:50:13.332]        // -> [WriteAP(0x0000000C, 0x00000004)]   (__dp=0x00000000, __ap=0x00000001)
+[21:50:13.332]      __ap = 4;
+[21:50:13.332]        // -> [__ap <= 0x00000004]
+[21:50:13.333]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:50:13.336]        // -> [ReadAP(0x00000000) => 0x00080027]   (__dp=0x00000000, __ap=0x00000004)
+[21:50:13.337]        // -> [ACCESS_POINT_VAL <= 0x00080027]
+[21:50:13.337]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:50:13.337]    </block>
+[21:50:13.337]    <block atomic="false" info="">
+[21:50:13.337]      __var nReset = 0x80;
+[21:50:13.339]        // -> [nReset <= 0x00000080]
+[21:50:13.339]      __var canReadPins = 0;
+[21:50:13.339]        // -> [canReadPins <= 0x00000000]
+[21:50:13.339]      canReadPins = (DAP_SWJ_Pins(0x00, nReset, 0) != 0xFFFFFFFF);
+[21:50:13.339]        // -> [DAP_SWJ_Pins(0x00, 0x80, 0) => 0x03]   (Out: nRESET=0  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=0)
+[21:50:13.339]        // -> [canReadPins <= 0x00000001]
+[21:50:13.339]    </block>
+[21:50:13.339]    <control if="" while="1" timeout="200" info="">
+[21:50:13.339]      // while "1"  (timeout="200")
+[21:50:13.339]      // while-condition  =>  TRUE
+[21:50:13.339]      // while "1"  (timeout="200")
+[21:50:13.339]      // while-condition  =>  TRUE
+[21:50:13.339]      // while "1"  (timeout="200")
+[21:50:13.339]      // while-condition  =>  TRUE
+[21:50:13.339]      // while "1"  (timeout="200")
+[21:50:13.339]      // while-condition  =>  TRUE
+[21:50:13.339]      // while "1"  (timeout="200")
+[21:50:13.339]      // while-condition  =>  TRUE
+[21:50:13.339]      // while "1"  (timeout="200")
+[21:50:13.339]      // while-condition  =>  TRUE
+[21:50:13.343]      // while "1"  (timeout="200")
+[21:50:13.343]      // while-condition  =>  TRUE
+[21:50:13.343]      // while "1"  (timeout="200")
+[21:50:13.343]      // while-condition  =>  TRUE
+[21:50:13.344]      // while "1"  (timeout="200")
+[21:50:13.344]      // while-condition  =>  TRUE
+[21:50:13.344]      // while "1"  (timeout="200")
+[21:50:13.344]      // while-condition  =>  TRUE
+[21:50:13.344]      // while "1"  (timeout="200")
+[21:50:13.345]      // while-condition  =>  TRUE
+[21:50:13.345]      // while "1"  (timeout="200")
+[21:50:13.345]      // while-condition  =>  TRUE
+[21:50:13.345]      // while "1"  (timeout="200")
+[21:50:13.345]      // while-condition  =>  TRUE
+[21:50:13.345]      // while "1"  (timeout="200")
+[21:50:13.345]      // while-condition  =>  TRUE
+[21:50:13.345]      // while "1"  (timeout="200")
+[21:50:13.345]      // while-condition  =>  TRUE
+[21:50:13.345]      // while "1"  (timeout="200")
+[21:50:13.345]      // while-condition  =>  TRUE
+[21:50:13.346]      // while "1"  (timeout="200")
+[21:50:13.346]      // while-condition  =>  TRUE
+[21:50:13.346]      // while "1"  (timeout="200")
+[21:50:13.346]      // while-condition  =>  TRUE
+[21:50:13.346]      // while "1"  (timeout="200")
+[21:50:13.346]      // while-condition  =>  TRUE
+[21:50:13.346]      // while "1"  (timeout="200")
+[21:50:13.346]      // while-condition  =>  TRUE
+[21:50:13.346]      // while "1"  (timeout="200")
+[21:50:13.346]      // while-condition  =>  TRUE
+[21:50:13.346]      // while "1"  (timeout="200")
+[21:50:13.346]      // while-condition  =>  TRUE
+[21:50:13.346]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.347]      // while-condition  =>  TRUE
+[21:50:13.347]      // while "1"  (timeout="200")
+[21:50:13.351]      // while-condition  =>  TRUE
+[21:50:13.351]      // while "1"  (timeout="200")
+[21:50:13.351]      // while  =>  TIMEOUT
+[21:50:13.351]      // end while "1"
+[21:50:13.351]    </control>
+[21:50:13.351]    <control if="canReadPins" while="" timeout="0" info="">
+[21:50:13.351]      // if-block "canReadPins"
+[21:50:13.351]        // =>  TRUE
+[21:50:13.351]      <control if="" while="(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0" timeout="1000000" info="">
+[21:50:13.351]        // while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"  (timeout="1000000")
+[21:50:13.351]          // -> [DAP_SWJ_Pins(0x80, 0x80, 0) => 0x83]   (Out: nRESET=1  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=1)
+[21:50:13.351]        // while-condition  =>  FALSE
+[21:50:13.351]        // end while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"
+[21:50:13.351]      </control>
+[21:50:13.351]      // end if-block "canReadPins"
+[21:50:13.351]    </control>
+[21:50:13.351]    <control if="!canReadPins" while="" timeout="0" info="">
+[21:50:13.351]      // if-block "!canReadPins"
+[21:50:13.351]        // =>  FALSE
+[21:50:13.351]      // skip if-block "!canReadPins"
+[21:50:13.351]    </control>
+[21:50:13.351]    <control if="(ACCESS_POINT_VAL & 0x00E00000) == 0" while="" timeout="0" info="">
+[21:50:13.351]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:50:13.351]        // =>  TRUE
+[21:50:13.351]      <block atomic="false" info="">
+[21:50:13.351]        WriteAP(0x00, 0x190008);
+[21:50:13.355]          // -> [WriteAP(0x00000000, 0x00190008)]   (__dp=0x00000000, __ap=0x00000004)
+[21:50:13.355]        WriteAP(0xF0, 0x01);
+[21:50:13.359]          // -> [WriteAP(0x000000F0, 0x00000001)]   (__dp=0x00000000, __ap=0x00000004)
+[21:50:13.359]      </block>
+[21:50:13.359]      // end if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:50:13.359]    </control>
+[21:50:13.359]    <control if="(ACCESS_POINT_VAL & 0x00E00000) != 0" while="" timeout="0" info="">
+[21:50:13.359]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:50:13.359]        // =>  FALSE
+[21:50:13.359]      // skip if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:50:13.359]    </control>
+[21:50:13.359]    <block atomic="false" info="">
+[21:50:13.359]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:50:13.363]        // -> [ReadAP(0x00000000) => 0x0079002F]   (__dp=0x00000000, __ap=0x00000004)
+[21:50:13.363]        // -> [ACCESS_POINT_VAL <= 0x0079002F]
+[21:50:13.367]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:50:13.367]      __ap = 0; //lets make sure we reset the access point selection
+[21:50:13.367]        // -> [__ap <= 0x00000000]
+[21:50:13.367]    </block>
+[21:50:13.367]  </sequence>
+[21:50:13.367]  
+[21:50:13.387]  **********  Sequence "DebugDeviceUnlock"  (Context="Connect", Pname="", info="")
+[21:50:13.387]  
+[21:50:13.387]  <debugvars>
+[21:50:13.387]    // Pre-defined
+[21:50:13.387]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:50:13.387]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:50:13.387]    __dp=0x00000000
+[21:50:13.387]    __ap=0x00000000
+[21:50:13.387]    __traceout=0x00000000      (Trace Disabled)
+[21:50:13.387]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:50:13.387]    __FlashAddr=0x00000000
+[21:50:13.387]    __FlashLen=0x00000000
+[21:50:13.387]    __FlashArg=0x00000000
+[21:50:13.392]    __FlashOp=0x00000000
+[21:50:13.392]    __Result=0x00000000
+[21:50:13.392]  </debugvars>
+[21:50:13.392]  
+[21:50:13.392]  <sequence name="DebugDeviceUnlock" Pname="" disable="false" info="">
+[21:50:13.392]    <block atomic="false" info="">
+[21:50:13.392]      __var deviceID = 0;
+[21:50:13.392]        // -> [deviceID <= 0x00000000]
+[21:50:13.392]      __var version = 0;
+[21:50:13.392]        // -> [version <= 0x00000000]
+[21:50:13.392]      __var partNum = 0;
+[21:50:13.392]        // -> [partNum <= 0x00000000]
+[21:50:13.392]      __var manuf = 0;
+[21:50:13.392]        // -> [manuf <= 0x00000000]
+[21:50:13.392]      __var isMSPM0G1X0X_G3X0X = 0;
+[21:50:13.392]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000000]
+[21:50:13.392]      __var isProduction = 0;
+[21:50:13.392]        // -> [isProduction <= 0x00000000]
+[21:50:13.392]      __var continueId = 0;
+[21:50:13.392]        // -> [continueId <= 0x00000000]
+[21:50:13.392]      deviceID =   Read32(0x41C40004);
+[21:50:13.396]        // -> [Read32(0x41C40004) => 0x2BB8802F]   (__dp=0x00000000, __ap=0x00000000)
+[21:50:13.396]        // -> [deviceID <= 0x2BB8802F]
+[21:50:13.396]      version = deviceID >> 28;
+[21:50:13.396]        // -> [version <= 0x00000002]
+[21:50:13.396]      partNum = (deviceID & 0x0FFFF000) >> 12;
+[21:50:13.396]        // -> [partNum <= 0x0000BB88]
+[21:50:13.396]      manuf = (deviceID & 0x00000FFE) >> 1;
+[21:50:13.396]        // -> [manuf <= 0x00000017]
+[21:50:13.396]      isMSPM0G1X0X_G3X0X = (partNum == 0xBB88) && (manuf == 0x17);
+[21:50:13.400]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000001]
+[21:50:13.400]      isProduction = (version > 0);
+[21:50:13.400]        // -> [isProduction <= 0x00000001]
+[21:50:13.400]    </block>
+[21:50:13.400]    <control if="!isMSPM0G1X0X_G3X0X" while="" timeout="0" info="">
+[21:50:13.400]      // if-block "!isMSPM0G1X0X_G3X0X"
+[21:50:13.400]        // =>  FALSE
+[21:50:13.400]      // skip if-block "!isMSPM0G1X0X_G3X0X"
+[21:50:13.400]    </control>
+[21:50:13.400]    <control if="continueId == 4" while="" timeout="0" info="">
+[21:50:13.400]      // if-block "continueId == 4"
+[21:50:13.400]        // =>  FALSE
+[21:50:13.400]      // skip if-block "continueId == 4"
+[21:50:13.400]    </control>
+[21:50:13.400]    <control if="!isProduction" while="" timeout="0" info="">
+[21:50:13.400]      // if-block "!isProduction"
+[21:50:13.400]        // =>  FALSE
+[21:50:13.400]      // skip if-block "!isProduction"
+[21:50:13.400]    </control>
+[21:50:13.400]  </sequence>
+[21:50:13.400]  
+[21:51:18.138]  **********  Sequence "DebugPortSetup"  (Context="Connect", Pname="", info="")
+[21:51:18.138]  
+[21:51:18.144]  <debugvars>
+[21:51:18.144]    // Pre-defined
+[21:51:18.144]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:51:18.144]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:51:18.144]    __dp=0x00000000
+[21:51:18.144]    __ap=0x00000000
+[21:51:18.144]    __traceout=0x00000000      (Trace Disabled)
+[21:51:18.144]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:51:18.144]    __FlashAddr=0x00000000
+[21:51:18.144]    __FlashLen=0x00000000
+[21:51:18.144]    __FlashArg=0x00000000
+[21:51:18.144]    __FlashOp=0x00000000
+[21:51:18.144]    __Result=0x00000000
+[21:51:18.144]  </debugvars>
+[21:51:18.144]  
+[21:51:18.144]  <sequence name="DebugPortSetup" Pname="" disable="false" info="">
+[21:51:18.144]    <block atomic="false" info="">
+[21:51:18.144]      __var isSWJ      = ((__protocol & 0x00010000) != 0);
+[21:51:18.144]        // -> [isSWJ <= 0x00000001]
+[21:51:18.144]      __var hasDormant = __protocol & 0x00020000;
+[21:51:18.144]        // -> [hasDormant <= 0x00000000]
+[21:51:18.144]      __var protType   = __protocol & 0x0000FFFF;
+[21:51:18.144]        // -> [protType <= 0x00000002]
+[21:51:18.144]    </block>
+[21:51:18.144]    <control if="protType == 1" while="" timeout="0" info="">
+[21:51:18.144]      // if-block "protType == 1"
+[21:51:18.144]        // =>  FALSE
+[21:51:18.144]      // skip if-block "protType == 1"
+[21:51:18.144]    </control>
+[21:51:18.144]    <control if="protType == 2" while="" timeout="0" info="">
+[21:51:18.144]      // if-block "protType == 2"
+[21:51:18.144]        // =>  TRUE
+[21:51:18.144]      <control if="isSWJ" while="" timeout="0" info="">
+[21:51:18.144]        // if-block "isSWJ"
+[21:51:18.144]          // =>  TRUE
+[21:51:18.148]        <control if="hasDormant" while="" timeout="0" info="">
+[21:51:18.148]          // if-block "hasDormant"
+[21:51:18.148]            // =>  FALSE
+[21:51:18.148]          // skip if-block "hasDormant"
+[21:51:18.148]        </control>
+[21:51:18.148]        <control if="!hasDormant" while="" timeout="0" info="">
+[21:51:18.148]          // if-block "!hasDormant"
+[21:51:18.148]            // =>  TRUE
+[21:51:18.148]          <block atomic="false" info="">
+[21:51:18.148]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //lets put the JTAG line in a reset state
+[21:51:18.149]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:51:18.149]            DAP_SWJ_Sequence(16,0xE73C); //SWD to JTAG, this is to ensure the state machine is initialized
+[21:51:18.152]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E73C)]
+[21:51:18.152]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //Put it back in reset
+[21:51:18.152]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:51:18.152]            DAP_SWJ_Sequence(16, 0xE79E); //JTAG to SWD switch
+[21:51:18.156]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E79E)]
+[21:51:18.156]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF);  //Ensure the switch is successful 
+[21:51:18.156]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:51:18.156]            DAP_SWJ_Sequence(7,  0x00); //Give the line some time to initialize
+[21:51:18.159]              // -> [DAP_SWJ_Sequence(7, 0x0000000000000000)]
+[21:51:18.159]          </block>
+[21:51:18.159]          // end if-block "!hasDormant"
+[21:51:18.159]        </control>
+[21:51:18.159]        // end if-block "isSWJ"
+[21:51:18.159]      </control>
+[21:51:18.159]      <control if="!isSWJ" while="" timeout="0" info="">
+[21:51:18.159]        // if-block "!isSWJ"
+[21:51:18.159]          // =>  FALSE
+[21:51:18.159]        // skip if-block "!isSWJ"
+[21:51:18.159]      </control>
+[21:51:18.159]      <block atomic="false" info="">
+[21:51:18.159]        ReadDP(0x0);
+[21:51:18.163]          // -> [ReadDP(0x00000000) => 0x6BA02477]   (__dp=0x00000000)
+[21:51:18.163]      </block>
+[21:51:18.163]      // end if-block "protType == 2"
+[21:51:18.163]    </control>
+[21:51:18.163]  </sequence>
+[21:51:18.163]  
+[21:51:18.167]  **********  Sequence "DebugPortStart"  (Context="Connect", Pname="", info="")
+[21:51:18.167]  
+[21:51:18.167]  <debugvars>
+[21:51:18.170]    // Pre-defined
+[21:51:18.170]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:51:18.170]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:51:18.170]    __dp=0x00000000
+[21:51:18.170]    __ap=0x00000000
+[21:51:18.171]    __traceout=0x00000000      (Trace Disabled)
+[21:51:18.171]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:51:18.171]    __FlashAddr=0x00000000
+[21:51:18.171]    __FlashLen=0x00000000
+[21:51:18.171]    __FlashArg=0x00000000
+[21:51:18.171]    __FlashOp=0x00000000
+[21:51:18.171]    __Result=0x00000000
+[21:51:18.171]  </debugvars>
+[21:51:18.171]  
+[21:51:18.171]  <sequence name="DebugPortStart" Pname="" disable="false" info="">
+[21:51:18.171]    <block atomic="false" info="">
+[21:51:18.171]      __var SW_DP_ABORT       = 0x0;
+[21:51:18.171]        // -> [SW_DP_ABORT <= 0x00000000]
+[21:51:18.171]      __var DP_CTRL_STAT      = 0x4;
+[21:51:18.171]        // -> [DP_CTRL_STAT <= 0x00000004]
+[21:51:18.171]      __var DP_SELECT         = 0x8;
+[21:51:18.171]        // -> [DP_SELECT <= 0x00000008]
+[21:51:18.171]      __var powered_down      = 0;
+[21:51:18.171]        // -> [powered_down <= 0x00000000]
+[21:51:18.171]      WriteDP(DP_SELECT, 0x00000000);
+[21:51:18.174]        // -> [WriteDP(0x00000008, 0x00000000)]   (__dp=0x00000000)
+[21:51:18.174]      powered_down = ((ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000);
+[21:51:18.174]        // -> [ReadDP(0x00000004) => 0x00000040]   (__dp=0x00000000)
+[21:51:18.174]        // -> [powered_down <= 0x00000001]
+[21:51:18.174]    </block>
+[21:51:18.174]    <control if="powered_down" while="" timeout="0" info="">
+[21:51:18.174]      // if-block "powered_down"
+[21:51:18.174]        // =>  TRUE
+[21:51:18.174]      <block atomic="false" info="">
+[21:51:18.174]        Message(0, "Debug/System power-up request sent");
+[21:51:18.180]        WriteDP(DP_CTRL_STAT, 0x50000000);
+[21:51:18.180]          // -> [WriteDP(0x00000004, 0x50000000)]   (__dp=0x00000000)
+[21:51:18.182]      </block>
+[21:51:18.182]      <control if="" while="(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000" timeout="1000000" info="">
+[21:51:18.182]        // while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"  (timeout="1000000")
+[21:51:18.182]          // -> [ReadDP(0x00000004) => 0xF0000040]   (__dp=0x00000000)
+[21:51:18.182]        // while-condition  =>  FALSE
+[21:51:18.182]        // end while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"
+[21:51:18.182]      </control>
+[21:51:18.182]      <control if="(__protocol & 0xFFFF) == 1" while="" timeout="0" info="">
+[21:51:18.182]        // if-block "(__protocol & 0xFFFF) == 1"
+[21:51:18.182]          // =>  FALSE
+[21:51:18.182]        // skip if-block "(__protocol & 0xFFFF) == 1"
+[21:51:18.182]      </control>
+[21:51:18.182]      <control if="(__protocol & 0xFFFF) == 2" while="" timeout="0" info="">
+[21:51:18.182]        // if-block "(__protocol & 0xFFFF) == 2"
+[21:51:18.182]          // =>  TRUE
+[21:51:18.182]        <block atomic="false" info="">
+[21:51:18.182]          Message(0, "executing SWD power up");
+[21:51:18.186]          WriteDP(DP_CTRL_STAT, 0x50000F00);
+[21:51:18.186]            // -> [WriteDP(0x00000004, 0x50000F00)]   (__dp=0x00000000)
+[21:51:18.186]          WriteDP(SW_DP_ABORT, 0x0000001E);
+[21:51:18.190]            // -> [WriteDP(0x00000000, 0x0000001E)]   (__dp=0x00000000)
+[21:51:18.190]        </block>
+[21:51:18.190]        // end if-block "(__protocol & 0xFFFF) == 2"
+[21:51:18.190]      </control>
+[21:51:18.190]      // end if-block "powered_down"
+[21:51:18.190]    </control>
+[21:51:18.190]    <block atomic="false" info="">
+[21:51:18.190]      __var DEBUG_PORT_VAL    = 0;
+[21:51:18.190]        // -> [DEBUG_PORT_VAL <= 0x00000000]
+[21:51:18.190]      __var ACCESS_POINT_VAL  = 0;
+[21:51:18.190]        // -> [ACCESS_POINT_VAL <= 0x00000000]
+[21:51:18.190]      __ap = 1; 
+[21:51:18.190]        // -> [__ap <= 0x00000001]
+[21:51:18.190]      WriteAP(0x0C, 0x04); //lets use the mini pwr-ap as backup
+[21:51:18.197]        // -> [WriteAP(0x0000000C, 0x00000004)]   (__dp=0x00000000, __ap=0x00000001)
+[21:51:18.197]      __ap = 4;
+[21:51:18.198]        // -> [__ap <= 0x00000004]
+[21:51:18.198]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:51:18.201]        // -> [ReadAP(0x00000000) => 0x00080027]   (__dp=0x00000000, __ap=0x00000004)
+[21:51:18.201]        // -> [ACCESS_POINT_VAL <= 0x00080027]
+[21:51:18.201]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:51:18.202]    </block>
+[21:51:18.202]    <block atomic="false" info="">
+[21:51:18.202]      __var nReset = 0x80;
+[21:51:18.202]        // -> [nReset <= 0x00000080]
+[21:51:18.202]      __var canReadPins = 0;
+[21:51:18.202]        // -> [canReadPins <= 0x00000000]
+[21:51:18.202]      canReadPins = (DAP_SWJ_Pins(0x00, nReset, 0) != 0xFFFFFFFF);
+[21:51:18.206]        // -> [DAP_SWJ_Pins(0x00, 0x80, 0) => 0x03]   (Out: nRESET=0  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=0)
+[21:51:18.206]        // -> [canReadPins <= 0x00000001]
+[21:51:18.206]    </block>
+[21:51:18.206]    <control if="" while="1" timeout="200" info="">
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.206]      // while "1"  (timeout="200")
+[21:51:18.206]      // while-condition  =>  TRUE
+[21:51:18.210]      // while "1"  (timeout="200")
+[21:51:18.210]      // while  =>  TIMEOUT
+[21:51:18.210]      // end while "1"
+[21:51:18.210]    </control>
+[21:51:18.210]    <control if="canReadPins" while="" timeout="0" info="">
+[21:51:18.210]      // if-block "canReadPins"
+[21:51:18.210]        // =>  TRUE
+[21:51:18.210]      <control if="" while="(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0" timeout="1000000" info="">
+[21:51:18.210]        // while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"  (timeout="1000000")
+[21:51:18.213]          // -> [DAP_SWJ_Pins(0x80, 0x80, 0) => 0x83]   (Out: nRESET=1  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=1)
+[21:51:18.213]        // while-condition  =>  FALSE
+[21:51:18.214]        // end while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"
+[21:51:18.214]      </control>
+[21:51:18.214]      // end if-block "canReadPins"
+[21:51:18.214]    </control>
+[21:51:18.214]    <control if="!canReadPins" while="" timeout="0" info="">
+[21:51:18.214]      // if-block "!canReadPins"
+[21:51:18.214]        // =>  FALSE
+[21:51:18.215]      // skip if-block "!canReadPins"
+[21:51:18.215]    </control>
+[21:51:18.215]    <control if="(ACCESS_POINT_VAL & 0x00E00000) == 0" while="" timeout="0" info="">
+[21:51:18.215]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:51:18.215]        // =>  TRUE
+[21:51:18.215]      <block atomic="false" info="">
+[21:51:18.215]        WriteAP(0x00, 0x190008);
+[21:51:18.217]          // -> [WriteAP(0x00000000, 0x00190008)]   (__dp=0x00000000, __ap=0x00000004)
+[21:51:18.217]        WriteAP(0xF0, 0x01);
+[21:51:18.221]          // -> [WriteAP(0x000000F0, 0x00000001)]   (__dp=0x00000000, __ap=0x00000004)
+[21:51:18.221]      </block>
+[21:51:18.221]      // end if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:51:18.221]    </control>
+[21:51:18.221]    <control if="(ACCESS_POINT_VAL & 0x00E00000) != 0" while="" timeout="0" info="">
+[21:51:18.221]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:51:18.221]        // =>  FALSE
+[21:51:18.221]      // skip if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:51:18.221]    </control>
+[21:51:18.223]    <block atomic="false" info="">
+[21:51:18.223]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:51:18.226]        // -> [ReadAP(0x00000000) => 0x0079002F]   (__dp=0x00000000, __ap=0x00000004)
+[21:51:18.226]        // -> [ACCESS_POINT_VAL <= 0x0079002F]
+[21:51:18.226]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:51:18.226]      __ap = 0; //lets make sure we reset the access point selection
+[21:51:18.226]        // -> [__ap <= 0x00000000]
+[21:51:18.226]    </block>
+[21:51:18.226]  </sequence>
+[21:51:18.226]  
+[21:51:18.246]  **********  Sequence "DebugDeviceUnlock"  (Context="Connect", Pname="", info="")
+[21:51:18.246]  
+[21:51:18.246]  <debugvars>
+[21:51:18.246]    // Pre-defined
+[21:51:18.246]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:51:18.246]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:51:18.246]    __dp=0x00000000
+[21:51:18.250]    __ap=0x00000000
+[21:51:18.250]    __traceout=0x00000000      (Trace Disabled)
+[21:51:18.250]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:51:18.250]    __FlashAddr=0x00000000
+[21:51:18.250]    __FlashLen=0x00000000
+[21:51:18.250]    __FlashArg=0x00000000
+[21:51:18.250]    __FlashOp=0x00000000
+[21:51:18.250]    __Result=0x00000000
+[21:51:18.250]  </debugvars>
+[21:51:18.250]  
+[21:51:18.250]  <sequence name="DebugDeviceUnlock" Pname="" disable="false" info="">
+[21:51:18.250]    <block atomic="false" info="">
+[21:51:18.250]      __var deviceID = 0;
+[21:51:18.250]        // -> [deviceID <= 0x00000000]
+[21:51:18.250]      __var version = 0;
+[21:51:18.250]        // -> [version <= 0x00000000]
+[21:51:18.250]      __var partNum = 0;
+[21:51:18.250]        // -> [partNum <= 0x00000000]
+[21:51:18.250]      __var manuf = 0;
+[21:51:18.250]        // -> [manuf <= 0x00000000]
+[21:51:18.250]      __var isMSPM0G1X0X_G3X0X = 0;
+[21:51:18.250]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000000]
+[21:51:18.250]      __var isProduction = 0;
+[21:51:18.250]        // -> [isProduction <= 0x00000000]
+[21:51:18.250]      __var continueId = 0;
+[21:51:18.250]        // -> [continueId <= 0x00000000]
+[21:51:18.250]      deviceID =   Read32(0x41C40004);
+[21:51:18.255]        // -> [Read32(0x41C40004) => 0x2BB8802F]   (__dp=0x00000000, __ap=0x00000000)
+[21:51:18.255]        // -> [deviceID <= 0x2BB8802F]
+[21:51:18.255]      version = deviceID >> 28;
+[21:51:18.259]        // -> [version <= 0x00000002]
+[21:51:18.259]      partNum = (deviceID & 0x0FFFF000) >> 12;
+[21:51:18.259]        // -> [partNum <= 0x0000BB88]
+[21:51:18.259]      manuf = (deviceID & 0x00000FFE) >> 1;
+[21:51:18.259]        // -> [manuf <= 0x00000017]
+[21:51:18.259]      isMSPM0G1X0X_G3X0X = (partNum == 0xBB88) && (manuf == 0x17);
+[21:51:18.259]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000001]
+[21:51:18.259]      isProduction = (version > 0);
+[21:51:18.259]        // -> [isProduction <= 0x00000001]
+[21:51:18.259]    </block>
+[21:51:18.259]    <control if="!isMSPM0G1X0X_G3X0X" while="" timeout="0" info="">
+[21:51:18.259]      // if-block "!isMSPM0G1X0X_G3X0X"
+[21:51:18.259]        // =>  FALSE
+[21:51:18.259]      // skip if-block "!isMSPM0G1X0X_G3X0X"
+[21:51:18.259]    </control>
+[21:51:18.259]    <control if="continueId == 4" while="" timeout="0" info="">
+[21:51:18.259]      // if-block "continueId == 4"
+[21:51:18.259]        // =>  FALSE
+[21:51:18.259]      // skip if-block "continueId == 4"
+[21:51:18.259]    </control>
+[21:51:18.259]    <control if="!isProduction" while="" timeout="0" info="">
+[21:51:18.259]      // if-block "!isProduction"
+[21:51:18.259]        // =>  FALSE
+[21:51:18.259]      // skip if-block "!isProduction"
+[21:51:18.259]    </control>
+[21:51:18.259]  </sequence>
+[21:51:18.259]  
+[21:52:39.195]  **********  Sequence "DebugPortSetup"  (Context="Connect", Pname="", info="")
+[21:52:39.195]  
+[21:52:39.195]  <debugvars>
+[21:52:39.195]    // Pre-defined
+[21:52:39.195]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:52:39.195]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:52:39.195]    __dp=0x00000000
+[21:52:39.195]    __ap=0x00000000
+[21:52:39.200]    __traceout=0x00000000      (Trace Disabled)
+[21:52:39.200]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:52:39.200]    __FlashAddr=0x00000000
+[21:52:39.200]    __FlashLen=0x00000000
+[21:52:39.200]    __FlashArg=0x00000000
+[21:52:39.200]    __FlashOp=0x00000000
+[21:52:39.200]    __Result=0x00000000
+[21:52:39.200]  </debugvars>
+[21:52:39.200]  
+[21:52:39.200]  <sequence name="DebugPortSetup" Pname="" disable="false" info="">
+[21:52:39.200]    <block atomic="false" info="">
+[21:52:39.200]      __var isSWJ      = ((__protocol & 0x00010000) != 0);
+[21:52:39.200]        // -> [isSWJ <= 0x00000001]
+[21:52:39.200]      __var hasDormant = __protocol & 0x00020000;
+[21:52:39.200]        // -> [hasDormant <= 0x00000000]
+[21:52:39.200]      __var protType   = __protocol & 0x0000FFFF;
+[21:52:39.200]        // -> [protType <= 0x00000002]
+[21:52:39.200]    </block>
+[21:52:39.200]    <control if="protType == 1" while="" timeout="0" info="">
+[21:52:39.200]      // if-block "protType == 1"
+[21:52:39.200]        // =>  FALSE
+[21:52:39.200]      // skip if-block "protType == 1"
+[21:52:39.200]    </control>
+[21:52:39.200]    <control if="protType == 2" while="" timeout="0" info="">
+[21:52:39.200]      // if-block "protType == 2"
+[21:52:39.200]        // =>  TRUE
+[21:52:39.200]      <control if="isSWJ" while="" timeout="0" info="">
+[21:52:39.200]        // if-block "isSWJ"
+[21:52:39.200]          // =>  TRUE
+[21:52:39.200]        <control if="hasDormant" while="" timeout="0" info="">
+[21:52:39.200]          // if-block "hasDormant"
+[21:52:39.200]            // =>  FALSE
+[21:52:39.200]          // skip if-block "hasDormant"
+[21:52:39.200]        </control>
+[21:52:39.200]        <control if="!hasDormant" while="" timeout="0" info="">
+[21:52:39.200]          // if-block "!hasDormant"
+[21:52:39.200]            // =>  TRUE
+[21:52:39.200]          <block atomic="false" info="">
+[21:52:39.200]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //lets put the JTAG line in a reset state
+[21:52:39.205]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:52:39.205]            DAP_SWJ_Sequence(16,0xE73C); //SWD to JTAG, this is to ensure the state machine is initialized
+[21:52:39.207]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E73C)]
+[21:52:39.207]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF); //Put it back in reset
+[21:52:39.208]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:52:39.208]            DAP_SWJ_Sequence(16, 0xE79E); //JTAG to SWD switch
+[21:52:39.211]              // -> [DAP_SWJ_Sequence(16, 0x000000000000E79E)]
+[21:52:39.211]            DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF);  //Ensure the switch is successful 
+[21:52:39.211]              // -> [DAP_SWJ_Sequence(51, 0x0007FFFFFFFFFFFF)]
+[21:52:39.211]            DAP_SWJ_Sequence(7,  0x00); //Give the line some time to initialize
+[21:52:39.216]              // -> [DAP_SWJ_Sequence(7, 0x0000000000000000)]
+[21:52:39.216]          </block>
+[21:52:39.216]          // end if-block "!hasDormant"
+[21:52:39.216]        </control>
+[21:52:39.216]        // end if-block "isSWJ"
+[21:52:39.216]      </control>
+[21:52:39.216]      <control if="!isSWJ" while="" timeout="0" info="">
+[21:52:39.216]        // if-block "!isSWJ"
+[21:52:39.216]          // =>  FALSE
+[21:52:39.216]        // skip if-block "!isSWJ"
+[21:52:39.216]      </control>
+[21:52:39.216]      <block atomic="false" info="">
+[21:52:39.216]        ReadDP(0x0);
+[21:52:39.216]          // -> [ReadDP(0x00000000) => 0x6BA02477]   (__dp=0x00000000)
+[21:52:39.216]      </block>
+[21:52:39.216]      // end if-block "protType == 2"
+[21:52:39.216]    </control>
+[21:52:39.220]  </sequence>
+[21:52:39.220]  
+[21:52:39.223]  **********  Sequence "DebugPortStart"  (Context="Connect", Pname="", info="")
+[21:52:39.223]  
+[21:52:39.223]  <debugvars>
+[21:52:39.223]    // Pre-defined
+[21:52:39.223]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:52:39.223]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:52:39.223]    __dp=0x00000000
+[21:52:39.223]    __ap=0x00000000
+[21:52:39.223]    __traceout=0x00000000      (Trace Disabled)
+[21:52:39.223]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:52:39.223]    __FlashAddr=0x00000000
+[21:52:39.223]    __FlashLen=0x00000000
+[21:52:39.223]    __FlashArg=0x00000000
+[21:52:39.223]    __FlashOp=0x00000000
+[21:52:39.223]    __Result=0x00000000
+[21:52:39.223]  </debugvars>
+[21:52:39.223]  
+[21:52:39.223]  <sequence name="DebugPortStart" Pname="" disable="false" info="">
+[21:52:39.223]    <block atomic="false" info="">
+[21:52:39.223]      __var SW_DP_ABORT       = 0x0;
+[21:52:39.223]        // -> [SW_DP_ABORT <= 0x00000000]
+[21:52:39.223]      __var DP_CTRL_STAT      = 0x4;
+[21:52:39.223]        // -> [DP_CTRL_STAT <= 0x00000004]
+[21:52:39.223]      __var DP_SELECT         = 0x8;
+[21:52:39.223]        // -> [DP_SELECT <= 0x00000008]
+[21:52:39.223]      __var powered_down      = 0;
+[21:52:39.223]        // -> [powered_down <= 0x00000000]
+[21:52:39.223]      WriteDP(DP_SELECT, 0x00000000);
+[21:52:39.223]        // -> [WriteDP(0x00000008, 0x00000000)]   (__dp=0x00000000)
+[21:52:39.227]      powered_down = ((ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000);
+[21:52:39.227]        // -> [ReadDP(0x00000004) => 0x00000040]   (__dp=0x00000000)
+[21:52:39.227]        // -> [powered_down <= 0x00000001]
+[21:52:39.227]    </block>
+[21:52:39.227]    <control if="powered_down" while="" timeout="0" info="">
+[21:52:39.227]      // if-block "powered_down"
+[21:52:39.227]        // =>  TRUE
+[21:52:39.227]      <block atomic="false" info="">
+[21:52:39.227]        Message(0, "Debug/System power-up request sent");
+[21:52:39.232]        WriteDP(DP_CTRL_STAT, 0x50000000);
+[21:52:39.232]          // -> [WriteDP(0x00000004, 0x50000000)]   (__dp=0x00000000)
+[21:52:39.232]      </block>
+[21:52:39.232]      <control if="" while="(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000" timeout="1000000" info="">
+[21:52:39.232]        // while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"  (timeout="1000000")
+[21:52:39.236]          // -> [ReadDP(0x00000004) => 0xF0000040]   (__dp=0x00000000)
+[21:52:39.236]        // while-condition  =>  FALSE
+[21:52:39.236]        // end while "(ReadDP(DP_CTRL_STAT) & 0xA0000000) != 0xA0000000"
+[21:52:39.236]      </control>
+[21:52:39.236]      <control if="(__protocol & 0xFFFF) == 1" while="" timeout="0" info="">
+[21:52:39.236]        // if-block "(__protocol & 0xFFFF) == 1"
+[21:52:39.236]          // =>  FALSE
+[21:52:39.236]        // skip if-block "(__protocol & 0xFFFF) == 1"
+[21:52:39.236]      </control>
+[21:52:39.236]      <control if="(__protocol & 0xFFFF) == 2" while="" timeout="0" info="">
+[21:52:39.236]        // if-block "(__protocol & 0xFFFF) == 2"
+[21:52:39.236]          // =>  TRUE
+[21:52:39.236]        <block atomic="false" info="">
+[21:52:39.236]          Message(0, "executing SWD power up");
+[21:52:39.236]          WriteDP(DP_CTRL_STAT, 0x50000F00);
+[21:52:39.240]            // -> [WriteDP(0x00000004, 0x50000F00)]   (__dp=0x00000000)
+[21:52:39.240]          WriteDP(SW_DP_ABORT, 0x0000001E);
+[21:52:39.242]            // -> [WriteDP(0x00000000, 0x0000001E)]   (__dp=0x00000000)
+[21:52:39.242]        </block>
+[21:52:39.242]        // end if-block "(__protocol & 0xFFFF) == 2"
+[21:52:39.242]      </control>
+[21:52:39.242]      // end if-block "powered_down"
+[21:52:39.242]    </control>
+[21:52:39.244]    <block atomic="false" info="">
+[21:52:39.244]      __var DEBUG_PORT_VAL    = 0;
+[21:52:39.244]        // -> [DEBUG_PORT_VAL <= 0x00000000]
+[21:52:39.244]      __var ACCESS_POINT_VAL  = 0;
+[21:52:39.244]        // -> [ACCESS_POINT_VAL <= 0x00000000]
+[21:52:39.244]      __ap = 1; 
+[21:52:39.244]        // -> [__ap <= 0x00000001]
+[21:52:39.244]      WriteAP(0x0C, 0x04); //lets use the mini pwr-ap as backup
+[21:52:39.248]        // -> [WriteAP(0x0000000C, 0x00000004)]   (__dp=0x00000000, __ap=0x00000001)
+[21:52:39.248]      __ap = 4;
+[21:52:39.248]        // -> [__ap <= 0x00000004]
+[21:52:39.248]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:52:39.252]        // -> [ReadAP(0x00000000) => 0x00080027]   (__dp=0x00000000, __ap=0x00000004)
+[21:52:39.254]        // -> [ACCESS_POINT_VAL <= 0x00080027]
+[21:52:39.254]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:52:39.256]    </block>
+[21:52:39.256]    <block atomic="false" info="">
+[21:52:39.256]      __var nReset = 0x80;
+[21:52:39.256]        // -> [nReset <= 0x00000080]
+[21:52:39.256]      __var canReadPins = 0;
+[21:52:39.256]        // -> [canReadPins <= 0x00000000]
+[21:52:39.256]      canReadPins = (DAP_SWJ_Pins(0x00, nReset, 0) != 0xFFFFFFFF);
+[21:52:39.256]        // -> [DAP_SWJ_Pins(0x00, 0x80, 0) => 0x03]   (Out: nRESET=0  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=0)
+[21:52:39.256]        // -> [canReadPins <= 0x00000001]
+[21:52:39.256]    </block>
+[21:52:39.256]    <control if="" while="1" timeout="200" info="">
+[21:52:39.256]      // while "1"  (timeout="200")
+[21:52:39.256]      // while-condition  =>  TRUE
+[21:52:39.256]      // while "1"  (timeout="200")
+[21:52:39.256]      // while-condition  =>  TRUE
+[21:52:39.256]      // while "1"  (timeout="200")
+[21:52:39.260]      // while-condition  =>  TRUE
+[21:52:39.260]      // while "1"  (timeout="200")
+[21:52:39.260]      // while  =>  TIMEOUT
+[21:52:39.260]      // end while "1"
+[21:52:39.260]    </control>
+[21:52:39.260]    <control if="canReadPins" while="" timeout="0" info="">
+[21:52:39.260]      // if-block "canReadPins"
+[21:52:39.260]        // =>  TRUE
+[21:52:39.260]      <control if="" while="(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0" timeout="1000000" info="">
+[21:52:39.260]        // while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"  (timeout="1000000")
+[21:52:39.260]          // -> [DAP_SWJ_Pins(0x80, 0x80, 0) => 0x83]   (Out: nRESET=1  =>  In: SWCLK/TCK=1, SWDIO/TMS=1, TDI=0, TDO=0, nTRST=0, nRESET=1)
+[21:52:39.260]        // while-condition  =>  FALSE
+[21:52:39.260]        // end while "(DAP_SWJ_Pins(nReset, nReset, 0) & nReset) == 0"
+[21:52:39.260]      </control>
+[21:52:39.260]      // end if-block "canReadPins"
+[21:52:39.260]    </control>
+[21:52:39.260]    <control if="!canReadPins" while="" timeout="0" info="">
+[21:52:39.260]      // if-block "!canReadPins"
+[21:52:39.260]        // =>  FALSE
+[21:52:39.260]      // skip if-block "!canReadPins"
+[21:52:39.260]    </control>
+[21:52:39.260]    <control if="(ACCESS_POINT_VAL & 0x00E00000) == 0" while="" timeout="0" info="">
+[21:52:39.260]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:52:39.260]        // =>  TRUE
+[21:52:39.260]      <block atomic="false" info="">
+[21:52:39.260]        WriteAP(0x00, 0x190008);
+[21:52:39.264]          // -> [WriteAP(0x00000000, 0x00190008)]   (__dp=0x00000000, __ap=0x00000004)
+[21:52:39.264]        WriteAP(0xF0, 0x01);
+[21:52:39.268]          // -> [WriteAP(0x000000F0, 0x00000001)]   (__dp=0x00000000, __ap=0x00000004)
+[21:52:39.268]      </block>
+[21:52:39.268]      // end if-block "(ACCESS_POINT_VAL & 0x00E00000) == 0"
+[21:52:39.268]    </control>
+[21:52:39.268]    <control if="(ACCESS_POINT_VAL & 0x00E00000) != 0" while="" timeout="0" info="">
+[21:52:39.268]      // if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:52:39.268]        // =>  FALSE
+[21:52:39.268]      // skip if-block "(ACCESS_POINT_VAL & 0x00E00000) != 0"
+[21:52:39.268]    </control>
+[21:52:39.268]    <block atomic="false" info="">
+[21:52:39.268]      ACCESS_POINT_VAL = ReadAP(0x00);//Reading current state of access point
+[21:52:39.272]        // -> [ReadAP(0x00000000) => 0x0079002F]   (__dp=0x00000000, __ap=0x00000004)
+[21:52:39.272]        // -> [ACCESS_POINT_VAL <= 0x0079002F]
+[21:52:39.272]      Message(0, "Current state of access point is: %x",ACCESS_POINT_VAL);
+[21:52:39.275]      __ap = 0; //lets make sure we reset the access point selection
+[21:52:39.276]        // -> [__ap <= 0x00000000]
+[21:52:39.276]    </block>
+[21:52:39.276]  </sequence>
+[21:52:39.276]  
+[21:52:39.296]  **********  Sequence "DebugDeviceUnlock"  (Context="Connect", Pname="", info="")
+[21:52:39.296]  
+[21:52:39.297]  <debugvars>
+[21:52:39.297]    // Pre-defined
+[21:52:39.297]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[21:52:39.297]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[21:52:39.297]    __dp=0x00000000
+[21:52:39.297]    __ap=0x00000000
+[21:52:39.297]    __traceout=0x00000000      (Trace Disabled)
+[21:52:39.297]    __errorcontrol=0x00000000  (Skip Errors="False")
+[21:52:39.297]    __FlashAddr=0x00000000
+[21:52:39.297]    __FlashLen=0x00000000
+[21:52:39.297]    __FlashArg=0x00000000
+[21:52:39.297]    __FlashOp=0x00000000
+[21:52:39.297]    __Result=0x00000000
+[21:52:39.297]  </debugvars>
+[21:52:39.297]  
+[21:52:39.297]  <sequence name="DebugDeviceUnlock" Pname="" disable="false" info="">
+[21:52:39.297]    <block atomic="false" info="">
+[21:52:39.297]      __var deviceID = 0;
+[21:52:39.297]        // -> [deviceID <= 0x00000000]
+[21:52:39.297]      __var version = 0;
+[21:52:39.297]        // -> [version <= 0x00000000]
+[21:52:39.297]      __var partNum = 0;
+[21:52:39.297]        // -> [partNum <= 0x00000000]
+[21:52:39.297]      __var manuf = 0;
+[21:52:39.297]        // -> [manuf <= 0x00000000]
+[21:52:39.297]      __var isMSPM0G1X0X_G3X0X = 0;
+[21:52:39.297]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000000]
+[21:52:39.297]      __var isProduction = 0;
+[21:52:39.297]        // -> [isProduction <= 0x00000000]
+[21:52:39.297]      __var continueId = 0;
+[21:52:39.297]        // -> [continueId <= 0x00000000]
+[21:52:39.297]      deviceID =   Read32(0x41C40004);
+[21:52:39.306]        // -> [Read32(0x41C40004) => 0x2BB8802F]   (__dp=0x00000000, __ap=0x00000000)
+[21:52:39.306]        // -> [deviceID <= 0x2BB8802F]
+[21:52:39.306]      version = deviceID >> 28;
+[21:52:39.306]        // -> [version <= 0x00000002]
+[21:52:39.306]      partNum = (deviceID & 0x0FFFF000) >> 12;
+[21:52:39.306]        // -> [partNum <= 0x0000BB88]
+[21:52:39.306]      manuf = (deviceID & 0x00000FFE) >> 1;
+[21:52:39.306]        // -> [manuf <= 0x00000017]
+[21:52:39.306]      isMSPM0G1X0X_G3X0X = (partNum == 0xBB88) && (manuf == 0x17);
+[21:52:39.306]        // -> [isMSPM0G1X0X_G3X0X <= 0x00000001]
+[21:52:39.306]      isProduction = (version > 0);
+[21:52:39.306]        // -> [isProduction <= 0x00000001]
+[21:52:39.306]    </block>
+[21:52:39.306]    <control if="!isMSPM0G1X0X_G3X0X" while="" timeout="0" info="">
+[21:52:39.306]      // if-block "!isMSPM0G1X0X_G3X0X"
+[21:52:39.306]        // =>  FALSE
+[21:52:39.306]      // skip if-block "!isMSPM0G1X0X_G3X0X"
+[21:52:39.306]    </control>
+[21:52:39.306]    <control if="continueId == 4" while="" timeout="0" info="">
+[21:52:39.309]      // if-block "continueId == 4"
+[21:52:39.309]        // =>  FALSE
+[21:52:39.309]      // skip if-block "continueId == 4"
+[21:52:39.309]    </control>
+[21:52:39.309]    <control if="!isProduction" while="" timeout="0" info="">
+[21:52:39.309]      // if-block "!isProduction"
+[21:52:39.309]        // =>  FALSE
+[21:52:39.309]      // skip if-block "!isProduction"
+[21:52:39.309]    </control>
+[21:52:39.309]  </sequence>
+[21:52:39.309]  

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//d/M0/libraries/zf_driver/**)",
+      "Read(//d/M0/**)",
+      "Bash(find \"d:\\\\MSPM0G3507\" -iname \"zf_driver_adc.c\" 2>/dev/null | head; echo \"---gs08ra src---\"; find \"d:\\\\MSPM0G3507\" -iname \"zf_device_gs08ra.c\" 2>/dev/null | head; echo \"---adc h---\"; find \"d:\\\\MSPM0G3507\" -iname \"zf_driver_adc.h\" 2>/dev/null | head)",
+      "Read(//d//**)",
+      "Bash(python -c \"print\\(open\\('Objects/zf_device_gs08ra.d'\\).read\\(\\)\\)\")",
+      "Bash(python -c ' *)",
+      "Bash(ls *.uvprojx *.uvoptx)"
+    ]
+  }
+}
